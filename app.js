@@ -29,7 +29,7 @@ var TIMES=[];PM.forEach(function(m){if(TIMES.indexOf(m.time)<0)TIMES.push(m.time
 var LUNCH_AFTER='11:44';
 
 /* ---------- 状態 ---------- */
-var state={scores:{},adj:{}}, sb=null, cred=null, loaded=false, online=false, loadError='', VIS=null, lastSync='';
+var state={scores:{},adj:{},hide:false}, sb=null, cred=null, loaded=false, online=false, loadError='', VIS=null, lastSync='';
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 try{cred=JSON.parse(ls('sg26-cred')||'null')}catch(e){cred=null}
@@ -102,11 +102,17 @@ function hero(C){
   var w=C.war,lead=w.G.pt>w.S.pt?'G':w.S.pt>w.G.pt?'S':'',all=w.done===w.total&&w.total>0;
   return '<section class="cover"><div class="cv-img"><img src="img/cover.webp" srcset="img/cover-s.webp 600w, img/cover.webp 1055w" sizes="(max-width:760px) 100vw, 732px" alt="関ケ原合戦2026 天下分け目の一球。西軍 滋賀 × 東軍 岐阜" width="1055" height="1491"></div>'+
    '<div class="cv-meta"><span>令和8年12月6日（日）</span><span>池田町総合体育館</span></div>'+countChip()+'</section>'+
-   '<section class="hero"><h2 class="hero-h"><span>東西対抗 戦況</span></h2>'+warBar(w)+
-   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！<small>'+fmt(w[lead].pt)+'pt 対 '+fmt(w[lead==='G'?'S':'G'].pt)+'pt</small></div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+fmt(Math.abs(w.G.pt-w.S.pt))+'pt リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>')+
+   '<section class="hero"><h2 class="hero-h"><span>東西対抗 戦況</span></h2>'+(hidden()?secretWar(w):warBar(w)+(state.hide?'<p class="hide-adm">🔒 いまは一般の画面では隠しています（管理者だけに表示）</p>':''))+(hidden()?'':
+   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！<small>'+fmt(w[lead].pt)+'pt 対 '+fmt(w[lead==='G'?'S':'G'].pt)+'pt</small></div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+fmt(Math.abs(w.G.pt-w.S.pt))+'pt リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>'))+
    '</section>';
 }
+function hidden(){return state.hide&&!isAdmin()}
+function secretWar(w){return '<div class="war secret"><div class="war-side S"><span class="war-k">西軍</span><b>？？？</b><em>pt</em><small>滋賀</small></div><div class="war-vs">対</div><div class="war-side G"><span class="war-k">東軍</span><b>？？？</b><em>pt</em><small>岐阜</small></div>'+
+  '<div class="war-bar z"></div><p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了</p></div><p class="hero-lead">勝負の行方は… 閉会式で発表！</p>'}
+function hideCard(){return '<div class="card pubcard'+(state.hide?' on':'')+'"><h2>'+(state.hide?'🔒 東西ポイントを隠しています':'👀 東西ポイントは公開中')+'</h2><p class="note">'+(state.hide?'一般の画面では、東軍・西軍のポイントと部門別の東西戦績が「？？？」になっています（試合ごとの結果と順位は見えます）。管理者の画面には本当の数字が出ています。':'後半、勝負の行方を閉会式まで伏せたいときに押してください。一般の画面で、東軍・西軍のポイントと部門別の東西戦績が隠れます。')+'</p>'+
+  (state.hide?'<button type="button" class="btn primary big" data-hide="0">🎉 東西ポイントを公開する</button>':'<button type="button" class="btn big" data-hide="1">🔒 東西ポイントを隠す</button>')+'</div>'}
 function catWar(C){
+  if(hidden())return '<div class="card"><h2>部門別の東西戦績</h2><p class="note" style="font-size:14px;text-align:center;padding:12px 0">🔒 閉会式まで非公開です</p></div>';
   return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
     return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="S">'+fmt(x.Sp)+'<small>'+x.S+'勝</small></b><div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div><b class="G">'+fmt(x.Gp)+'<small>'+x.G+'勝</small></b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
    '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
@@ -120,7 +126,7 @@ function recent(){
   if(!a.length)return '';
   return '<div class="card"><h2>最新の結果</h2><div class="mlist">'+a.map(function(m){return matchHTML(m,false,true)}).join('')+'</div><button type="button" class="btn ghost" data-tab="sched">すべての試合を見る →</button></div>';
 }
-function viewTop(C){return hero(C)+catWar(C)+recent()+leaders(C)+
+function viewTop(C){return (isAdmin()?hideCard():'')+hero(C)+catWar(C)+recent()+leaders(C)+
   '<div class="card"><dl class="info"><dt>日時</dt><dd>令和8年12月6日（日）9:00〜</dd><dt>会場</dt><dd>池田町総合体育館（2面）</dd><dt>主催</dt><dd>岐阜県ドッジボール協会・滋賀県ドッジボール協会</dd></dl><button type="button" class="btn share-big" data-share>'+ICON.share+' このページをシェアする</button></div>'}
 
 /* ---------- 試合進行 ---------- */
@@ -268,7 +274,7 @@ function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
   var th=document.documentElement.getAttribute('data-theme');
-  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?viewEntry(C):tab==='login'?viewLogin():viewTop(C);
+  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='login'?viewLogin():viewTop(C);
   var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['info','要項',ICON.info]];
   if(isAdmin())tabs.push(['entry','入力',ICON.entry]);
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
@@ -290,7 +296,7 @@ function stamp(){var d=new Date();lastSync=d.getHours()+':'+String(d.getMinutes(
 function loadAll(){if(!sb)return Promise.resolve(false);
   return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
     if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]={a:x.a,b:x.b,w:x.w||null,t:x.updated_at}});state.scores=s;
-    var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};
+    var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};var wasHide=state.hide;state.hide=!!d.hide;if(loaded&&wasHide!==state.hide&&!isAdmin())toast(state.hide?'東西ポイントは閉会式まで非公開になりました':'東西ポイントを公開しました！');
     loaded=true;loadError='';stamp();if(tab!=='login')render();return true;
   }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所でページを開き直してください。';render();return false});
 }
@@ -310,6 +316,7 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-shclose]')||e.target.classList.contains('sh-layer')){closeShare();return}
   if(e.target.closest('[data-copy]')){copyUrl();return}
   if(!isAdmin()||busy)return;
+  t=e.target.closest('[data-hide]');if(t){var hv=t.getAttribute('data-hide')==='1';if(!window.confirm(hv?'一般の画面で東西ポイントを隠します。よろしいですか？':'東西ポイントを一般に公開します。よろしいですか？'))return;once(rpc(P+'_set_hide',{p_hide:hv}).then(function(r){if(r.error)throw r.error;state.hide=hv;render();toast(hv?'東西ポイントを隠しました':'東西ポイントを公開しました')}).catch(werr));return}
   t=e.target.closest('[data-vw]');if(t){var vk=t.getAttribute('data-vw');drafts[vk]=drafts[vk]||{};drafts[vk].w=t.getAttribute('data-v');render();return}
   t=e.target.closest('[data-save]');if(t){saveRow(t.getAttribute('data-save'),true);return}
   t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=EK[dk];if(!window.confirm((dm.set?dm.parent.key+' 第'+dm.set+'セット':dk)+' '+dm.a+' × '+dm.b+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
