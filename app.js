@@ -79,20 +79,21 @@ function teamOpts(ph){return '<option value="">'+(ph||'全チームを表示')+'
 function catOpts(){return '<option value="">全部門</option>'+CAT.map(function(c){return '<option value="'+c[0]+'"'+(dview===c[0]?' selected':'')+'>'+c[1]+'</option>'}).join('')}
 
 /* ---------- 東西 合戦 ---------- */
-function warBar(w){var g=w.G.w,s=w.S.w,t=g+s,pg=t?g/t*100:50;
-  return '<div class="war"><div class="war-side G"><span class="war-k">東軍</span><b>'+g+'</b><small>岐阜</small></div><div class="war-vs">勝</div><div class="war-side S"><span class="war-k">西軍</span><b>'+s+'</b><small>滋賀</small></div>'+
-   '<div class="war-bar'+(t?'':' z')+'" aria-label="東軍 '+g+'勝・西軍 '+s+'勝"><span class="g" style="width:'+pg.toFixed(1)+'%"></span><span class="s" style="width:'+(100-pg).toFixed(1)+'%"></span>'+(t?'<i style="left:'+pg.toFixed(1)+'%"></i>':'')+'</div>'+
+function warBar(w){var g=w.G.w,s=w.S.w,t=g+s,ps=t?s/t*100:50;
+  return '<div class="war"><div class="war-side S"><span class="war-k">西軍</span><b>'+s+'</b><small>滋賀</small></div><div class="war-vs">勝</div><div class="war-side G"><span class="war-k">東軍</span><b>'+g+'</b><small>岐阜</small></div>'+
+   '<div class="war-bar'+(t?'':' z')+'" aria-label="西軍 '+s+'勝・東軍 '+g+'勝"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span>'+(t?'<i style="left:'+ps.toFixed(1)+'%"></i>':'')+'</div>'+
    '<p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了'+(w.G.d?'・引き分け '+w.G.d:'')+'</p></div>'}
 function hero(C){
   var w=C.war,lead=w.G.w>w.S.w?'G':w.S.w>w.G.w?'S':'',all=w.done===w.total&&w.total>0;
-  return '<section class="hero"><div class="nobori G" aria-hidden="true"><span>東軍</span></div><div class="nobori S" aria-hidden="true"><span>西軍</span></div>'+
-   '<div class="hero-t"><small>岐阜県 × 滋賀県 ドッジボール東西対抗戦</small><h1>関ケ原合戦<span>2026</span></h1>'+countChip()+'</div>'+warBar(w)+
-   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！</div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+Math.abs(w.G.w-w.S.w)+' 勝リード</p>':'')+
+  return '<section class="cover"><div class="cv-img"><img src="img/cover.webp" srcset="img/cover-s.webp 600w, img/cover.webp 1055w" sizes="(max-width:760px) 100vw, 732px" alt="関ケ原合戦2026 天下分け目の一球。西軍 滋賀 × 東軍 岐阜" width="1055" height="1491"></div>'+
+   '<div class="cv-meta"><span>令和8年12月6日（日）</span><span>池田町総合体育館</span></div>'+countChip()+'</section>'+
+   '<section class="hero"><h2 class="hero-h"><span>東西対抗 戦況</span></h2>'+warBar(w)+
+   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！</div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+Math.abs(w.G.w-w.S.w)+' 勝リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>')+
    '</section>';
 }
 function catWar(C){
-  return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.G+x.S,pg=t?x.G/t*100:50;
-    return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="G">'+x.G+'</b><div class="cw-bar'+(t?'':' z')+'"><span class="g" style="width:'+pg.toFixed(1)+'%"></span><span class="s" style="width:'+(100-pg).toFixed(1)+'%"></span></div><b class="S">'+x.S+'</b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
+  return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.G+x.S,ps=t?x.S/t*100:50;
+    return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="S">'+x.S+'</b><div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div><b class="G">'+x.G+'</b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
    '<p class="note">数字は勝ち数。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
 function leaders(C){
@@ -165,7 +166,7 @@ function viewInfo(){
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>後援</dt><dd>岐阜新聞・岐阜放送</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加料</dt><dd>決まり次第お知らせします</dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
    '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
-  '<div class="card"><h2>競技方法</h2>'+ul(['<b>東軍（岐阜県）×西軍（滋賀県）</b>の東西対抗戦です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
   '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
     return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].sh+' '+LT[l].length}).join('／')+'</small>':'')+'</span></div>'}).join('')+
    '<div class="dvt-r"><span class="dv YJ">幼児</span><span>2チーム<small>お昼に実施（対戦表には含みません）</small></span></div></div></div>'+
@@ -250,7 +251,7 @@ function render(){
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
   document.body.classList.toggle('wide',tab==='entry');
   document.getElementById('app').innerHTML=
-   '<header class="top"><div class="wrap"><div class="logo"><div class="hd-ttl"><span class="mon" aria-hidden="true">⚔</span>関ケ原合戦<span class="yr">2026</span></div><div class="meta"><span class="live'+(online?' on':'')+'"></span>'+(online?'LIVE 速報中':'速報ページ')+(VIS?'<span class="visits" title="アクセス数">👀 <b>'+Number(VIS.total).toLocaleString('ja-JP')+'</b>（今日 '+Number(VIS.today).toLocaleString('ja-JP')+'）</span>':'')+'</div></div>'+
+   '<header class="top"><div class="wrap"><div class="logo"><div class="hd-ttl">関ケ原合戦<span class="yr">2026</span></div><div class="meta"><span class="live'+(online?' on':'')+'"></span>'+(online?'LIVE 速報中':'速報ページ')+(VIS?'<span class="visits" title="アクセス数">👀 <b>'+Number(VIS.total).toLocaleString('ja-JP')+'</b>（今日 '+Number(VIS.today).toLocaleString('ja-JP')+'）</span>':'')+'</div></div>'+
    '<button type="button" class="sharebtn" data-share aria-label="このページをシェア">'+ICON.share+'<span>シェア</span></button><div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
    (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
    '<main><div class="wrap">'+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
