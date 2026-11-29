@@ -261,3 +261,48 @@ ul.rules li+li{margin-top:5px}
 .sh-line{display:block;background:#06c755;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px}
 .sh-copy{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+/* ---------- 開幕アニメーション（約3.5秒） ---------- */
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#05070f;display:grid;place-items:center;cursor:pointer;transition:opacity .5s ease,transform .5s ease}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+.in-side{position:absolute;top:0;bottom:0;width:52%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f0d385;font:800 clamp(54px,16vw,120px)/1 var(--mincho);writing-mode:vertical-rl;letter-spacing:.12em;text-shadow:0 3px 0 rgba(0,0,0,.5)}
+.in-side small{font-size:.28em;letter-spacing:.4em;color:#fff;opacity:.85}
+.in-side.w{left:0;background:linear-gradient(90deg,#060b22,#14266a);transform:translateX(-105%);clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.in-side.e{right:0;background:linear-gradient(270deg,#2a0605,#9a1713);transform:translateX(105%);clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.in-side::after{content:"";position:absolute;inset:0;background:var(--wave);filter:brightness(2.6);opacity:.6}
+.in-clash{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(180deg,transparent,#fff6d8 30%,#f0d385 50%,#fff6d8 70%,transparent);opacity:0;transform:scaleY(0) skewX(-8deg)}
+.in-ring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #f0d385;opacity:0}
+.in-pic{position:relative;width:min(78vw,46vh,420px);line-height:0;border:2px solid #c9a24f;box-shadow:0 0 0 4px #05070f,0 0 0 5px #c9a24f,0 20px 60px rgba(0,0,0,.6);border-radius:12px;overflow:hidden;opacity:0;transform:scale(1.25)}
+.in-pic img{width:100%;height:auto;display:block}
+.in-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,200,.75) 50%,transparent 65%);transform:translateX(-120%)}
+.in-sparks{position:absolute;left:50%;top:50%;width:0;height:0}
+.in-sparks i{position:absolute;left:0;top:0;width:3px;height:var(--l);margin-left:-1.5px;border-radius:2px;background:linear-gradient(#fff,#f0d385 40%,#e0392a);opacity:0;transform:translate(0,0) rotate(var(--r))}
+.in-copy{position:absolute;left:0;right:0;bottom:max(7vh,40px);text-align:center;color:#fff}
+.in-copy b{display:block;font:800 clamp(26px,8vw,46px)/1.2 var(--mincho);letter-spacing:.12em;color:#f0d385;text-shadow:0 3px 0 #000,0 0 18px rgba(224,57,42,.6);opacity:0;transform:scale(2.6)}
+.in-copy small{display:block;margin-top:8px;font:700 13px/1.4 var(--mincho);letter-spacing:.2em;opacity:0}
+.in-skip{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));background:rgba(255,255,255,.12);border:1px solid rgba(240,211,133,.6);color:#f0d385;border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.1em;cursor:pointer}
+/* 0.0-0.55 両軍が突撃 → 0.55 激突（閃光・衝撃波・揺れ）→ 0.9 両軍が退き表紙が現れる → 1.6 題字 → 3.0 退場 */
+#intro.go .in-side.w{animation:inW 1.4s cubic-bezier(.7,0,.3,1) forwards}
+#intro.go .in-side.e{animation:inE 1.4s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes inW{0%{transform:translateX(-105%)}38%{transform:translateX(-2%)}48%{transform:translateX(-4%)}62%{transform:translateX(-4%)}100%{transform:translateX(-110%)}}
+@keyframes inE{0%{transform:translateX(105%)}38%{transform:translateX(2%)}48%{transform:translateX(4%)}62%{transform:translateX(4%)}100%{transform:translateX(110%)}}
+#intro.go .in-clash{animation:clash .7s .5s ease-out forwards}
+@keyframes clash{0%{opacity:0;transform:scaleY(0) skewX(-8deg)}20%{opacity:1;transform:scaleY(1) skewX(-8deg)}100%{opacity:0;transform:scaleY(1) scaleX(14) skewX(-8deg)}}
+#intro.go .in-ring{animation:ring .8s .55s ease-out forwards}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(22);border-width:1px}}
+#intro.go{animation:shake .35s .55s linear}
+@keyframes shake{0%,100%{translate:0 0}20%{translate:-9px 4px}40%{translate:8px -5px}60%{translate:-6px 3px}80%{translate:4px -2px}}
+#intro.go .in-sparks i{animation:spark .75s calc(.55s + var(--dl)) cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) rotate(var(--r))}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+#intro.go .in-pic{animation:pic .8s .85s cubic-bezier(.2,.9,.3,1.15) forwards}
+@keyframes pic{0%{opacity:0;transform:scale(1.25)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+#intro.go .in-pic::after{animation:shine .9s 1.5s ease-in-out forwards}
+@keyframes shine{to{transform:translateX(120%)}}
+#intro.go .in-copy b{animation:stamp .45s 1.6s cubic-bezier(.5,0,.6,1.4) forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6)}70%{opacity:1;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+#intro.go .in-copy small{animation:fadeIn .5s 2.1s ease forwards}
+@keyframes fadeIn{to{opacity:.9}}
+#intro.rm *{animation:none!important}
+#intro.rm .in-pic,#intro.rm .in-copy b,#intro.rm .in-copy small{opacity:1;transform:none}
+#intro.rm .in-side{display:none}
+@media (max-height:640px){.in-copy small{display:none}}
