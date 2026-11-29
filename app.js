@@ -1,0 +1,333 @@
+(function(){
+"use strict";
+var CFG=window.PK_CONFIG||{};
+var P='sg26';
+
+/* ---------- 大会データ（タイムテーブル最終版より） ---------- */
+var LT={"D1G": ["SUPERBUTTERFLY", "Rush Carina"], "U15": ["Feujon Jr.", "島ジェネシス", "ガンバNexus", "R-CONNECT", "Rush", "甲賀流忍者火影"], "J1": ["ガンバレクマサン", "6ネンズチビ", "SOUL MAX池田Jr", "S.H SUNS Jr", "三雲FIREジュニア"], "J2": ["ひだ闘球Monsters", "プラネット", "わくわくソウル", "ガンバベアーズjr", "甲賀流忍者NARUTO", "レイクイーストファイヤーズSP"], "J3": ["GOLDENWINGS　Jr", "TRICK SQUARE ジュニア", "島デビチビターズ", "滋賀Jr.キッズ", "BLUE SPIRITS Jr", "蒲生ファイターズジュニア"], "PF": ["DANSEI EAGLE", "6ネンズダディ", "ガンバベアーズパパ", "わいわいソウルパパ", "DEVILSWINGS", "甲賀流忍者パパ&ママ"], "M1": ["わいわいソウルママ", "ママデビ", "JO SEI EAGLE", "松井軍団", "ママSUNS", "Rush Mama"], "M2": ["6ネンズプリンセス", "マ・トリックスと狼", "ひだマーマータン", "ガンバベアーズママ", "三雲FIREプリンセス", "甲賀流忍者SASUKEママ"], "LT": ["島デビちびチビターズ", "ガンバレクマサンB", "JOUSEI EAGLE りとる", "蒲生ファイターズリトル", "滋賀Jr.リトル", "BLUEリトル"], "OA": ["島デビルズ", "GOLDENWINGS", "TRICK SQUARE", "蒲生ファイターズ", "BLUE SPIRITS", "滋賀Jr.スポーツクラブ"], "OB": ["ガンバベアーズ", "SOUL MAX池田", "JOUSEI EAGLE", "6ネンズ98", "三雲FIREアタッカーズ", "S.H SUNS", "レイクイーストファイヤーズ", "甲賀流忍者SASUKE"]};
+var PREF={"Rush Carina": "S", "SUPERBUTTERFLY": "G", "Feujon Jr.": "G", "島ジェネシス": "G", "ガンバNexus": "G", "Rush": "S", "R-CONNECT": "G", "甲賀流忍者火影": "S", "S.H SUNS Jr": "S", "ガンバレクマサン": "G", "三雲FIREジュニア": "S", "6ネンズチビ": "G", "SOUL MAX池田Jr": "G", "甲賀流忍者NARUTO": "S", "ひだ闘球Monsters": "G", "プラネット": "G", "わくわくソウル": "G", "レイクイーストファイヤーズSP": "S", "ガンバベアーズjr": "G", "滋賀Jr.キッズ": "S", "GOLDENWINGS　Jr": "G", "BLUE SPIRITS Jr": "S", "TRICK SQUARE ジュニア": "G", "蒲生ファイターズジュニア": "S", "島デビチビターズ": "G", "DANSEI EAGLE": "G", "甲賀流忍者パパ&ママ": "S", "6ネンズダディ": "G", "ガンバベアーズパパ": "G", "わいわいソウルパパ": "G", "DEVILSWINGS": "G", "ママSUNS": "S", "わいわいソウルママ": "G", "Rush Mama": "S", "ママデビ": "G", "JO SEI EAGLE": "G", "松井軍団": "G", "6ネンズプリンセス": "G", "マ・トリックスと狼": "G", "三雲FIREプリンセス": "S", "ひだマーマータン": "G", "甲賀流忍者SASUKEママ": "S", "ガンバベアーズママ": "G", "島デビちびチビターズ": "G", "蒲生ファイターズリトル": "S", "ガンバレクマサンB": "G", "滋賀Jr.リトル": "S", "JOUSEI EAGLE りとる": "G", "BLUEリトル": "S", "蒲生ファイターズ": "S", "島デビルズ": "G", "BLUE SPIRITS": "S", "GOLDENWINGS": "G", "滋賀Jr.スポーツクラブ": "S", "TRICK SQUARE": "G", "三雲FIREアタッカーズ": "S", "ガンバベアーズ": "G", "S.H SUNS": "S", "SOUL MAX池田": "G", "レイクイーストファイヤーズ": "S", "JOUSEI EAGLE": "G", "甲賀流忍者SASUKE": "S", "6ネンズ98": "G"};
+var MS=[["A1", "09:20", "OA", "蒲生ファイターズ", "島デビルズ"], ["B1", "09:20", "OB", "三雲FIREアタッカーズ", "ガンバベアーズ"], ["A2", "09:29", "OA", "BLUE SPIRITS", "GOLDENWINGS"], ["B2", "09:29", "OB", "S.H SUNS", "SOUL MAX池田"], ["A3", "09:38", "OA", "滋賀Jr.スポーツクラブ", "TRICK SQUARE"], ["B3", "09:38", "OB", "レイクイーストファイヤーズ", "JOUSEI EAGLE"], ["A4", "09:47", "U15", "Feujon Jr.", "島ジェネシス"], ["B4", "09:47", "OB", "甲賀流忍者SASUKE", "6ネンズ98"], ["A5", "09:56", "J2", "甲賀流忍者NARUTO", "ひだ闘球Monsters"], ["B5", "09:56", "PF", "DANSEI EAGLE", "甲賀流忍者パパ&ママ"], ["A6", "10:05", "M2", "6ネンズプリンセス", "マ・トリックスと狼"], ["B6", "10:05", "LT", "島デビちびチビターズ", "蒲生ファイターズリトル"], ["A7", "10:14", "PF", "6ネンズダディ", "ガンバベアーズパパ"], ["B7", "10:14", "J2", "プラネット", "わくわくソウル"], ["A8", "10:23", "PF", "わいわいソウルパパ", "DEVILSWINGS"], ["B8", "10:23", "J1", "S.H SUNS Jr", "ガンバレクマサン"], ["A9", "10:32", "J3", "滋賀Jr.キッズ", "GOLDENWINGS　Jr"], ["B9", "10:32", "J3", "BLUE SPIRITS Jr", "TRICK SQUARE ジュニア"], ["A10", "10:41", "J1", "三雲FIREジュニア", "6ネンズチビ"], ["B10", "10:41", "M1", "ママSUNS", "わいわいソウルママ"], ["A11", "10:50", "LT", "ガンバレクマサンB", "滋賀Jr.リトル"], ["B11", "10:50", "M1", "Rush Mama", "ママデビ"], ["A12", "10:59", "M2", "三雲FIREプリンセス", "ひだマーマータン"], ["B12", "10:59", "M1", "JO SEI EAGLE", "松井軍団"], ["A13", "11:08", "LT", "JOUSEI EAGLE りとる", "BLUEリトル"], ["B13", "11:08", "J2", "レイクイーストファイヤーズSP", "ガンバベアーズjr"], ["A14", "11:17", "D1G", "Rush Carina", "SUPERBUTTERFLY"], ["B14", "11:17", "U15", "ガンバNexus", "Rush"], ["A15", "11:26", "U15", "R-CONNECT", "甲賀流忍者火影"], ["B15", "11:26", "M2", "甲賀流忍者SASUKEママ", "ガンバベアーズママ"], ["A16", "11:35", "J3", "蒲生ファイターズジュニア", "島デビチビターズ"], ["B16", "11:35", "J1", "S.H SUNS Jr", "SOUL MAX池田Jr"], ["A17", "11:44", "J2", "ひだ闘球Monsters", "わくわくソウル"], ["B17", "11:44", "J2", "甲賀流忍者NARUTO", "プラネット"], ["A18", "11:53", "PF", "ガンバベアーズパパ", "甲賀流忍者パパ&ママ"], ["B18", "11:53", "PF", "6ネンズダディ", "DANSEI EAGLE"], ["A19", "13:02", "LT", "ガンバレクマサンB", "蒲生ファイターズリトル"], ["B19", "13:02", "LT", "島デビちびチビターズ", "滋賀Jr.リトル"], ["A20", "13:11", "M2", "6ネンズプリンセス", "ひだマーマータン"], ["B20", "13:11", "U15", "Feujon Jr.", "ガンバNexus"], ["A21", "13:20", "J3", "滋賀Jr.キッズ", "TRICK SQUARE ジュニア"], ["B21", "13:20", "J3", "BLUE SPIRITS Jr", "GOLDENWINGS　Jr"], ["A22", "13:29", "OA", "滋賀Jr.スポーツクラブ", "GOLDENWINGS"], ["B22", "13:29", "J1", "6ネンズチビ", "ガンバレクマサン"], ["A23", "13:38", "OA", "BLUE SPIRITS", "島デビルズ"], ["B23", "13:38", "OB", "三雲FIREアタッカーズ", "SOUL MAX池田"], ["A24", "13:47", "OA", "蒲生ファイターズ", "TRICK SQUARE"], ["B24", "13:47", "OB", "甲賀流忍者SASUKE", "JOUSEI EAGLE"], ["A25", "13:56", "M2", "三雲FIREプリンセス", "マ・トリックスと狼"], ["B25", "13:56", "OB", "S.H SUNS", "ガンバベアーズ"], ["A26", "14:05", "U15", "島ジェネシス", "R-CONNECT"], ["B26", "14:05", "OB", "レイクイーストファイヤーズ", "6ネンズ98"], ["A27", "14:14", "M1", "Rush Mama", "わいわいソウルママ"], ["B27", "14:14", "M1", "ママSUNS", "ママデビ"], ["A28", "14:23", "PF", "DANSEI EAGLE", "DEVILSWINGS"], ["B28", "14:23", "J1", "三雲FIREジュニア", "SOUL MAX池田Jr"], ["A29", "14:32", "PF", "ガンバベアーズパパ", "わいわいソウルパパ"], ["B29", "14:32", "J2", "レイクイーストファイヤーズSP", "わくわくソウル"], ["A30", "14:41", "J2", "プラネット", "ガンバベアーズjr"], ["B30", "14:41", "LT", "ガンバレクマサンB", "BLUEリトル"], ["A31", "14:50", "LT", "JOUSEI EAGLE りとる", "滋賀Jr.リトル"], ["B31", "14:50", "U15", "Feujon Jr.", "Rush"], ["A32", "14:59", "M2", "甲賀流忍者SASUKEママ", "ひだマーマータン"], ["B32", "14:59", "M2", "6ネンズプリンセス", "ガンバベアーズママ"], ["A33", "15:08", "U15", "ガンバNexus", "甲賀流忍者火影"], ["B33", "15:08", "PF", "6ネンズダディ", "甲賀流忍者パパ&ママ"], ["A34", "15:17", "J3", "BLUE SPIRITS Jr", "島デビチビターズ"], ["B34", "15:17", "J3", "蒲生ファイターズジュニア", "GOLDENWINGS　Jr"], ["A35", "15:26", "J1", "S.H SUNS Jr", "6ネンズチビ"], ["B35", "15:26", "M1", "ママSUNS", "松井軍団"], ["A36", "15:35", "OA", "BLUE SPIRITS", "TRICK SQUARE"], ["B36", "15:35", "M1", "JO SEI EAGLE", "わいわいソウルママ"], ["A37", "15:44", "OA", "滋賀Jr.スポーツクラブ", "島デビルズ"], ["B37", "15:44", "OB", "レイクイーストファイヤーズ", "SOUL MAX池田"], ["A38", "15:53", "OA", "蒲生ファイターズ", "GOLDENWINGS"], ["B38", "15:53", "OB", "S.H SUNS", "JOUSEI EAGLE"], ["A39", "16:02", "J2", "レイクイーストファイヤーズSP", "ひだ闘球Monsters"], ["B39", "16:02", "OB", "甲賀流忍者SASUKE", "ガンバベアーズ"], ["A40", "16:11", "J2", "甲賀流忍者NARUTO", "ガンバベアーズjr"], ["B40", "16:11", "OB", "三雲FIREアタッカーズ", "6ネンズ98"], ["A41", "16:20", "LT", "島デビちびチビターズ", "BLUEリトル"], ["B41", "16:20", "LT", "JOUSEI EAGLE りとる", "蒲生ファイターズリトル"], ["A42", "16:29", "J1", "三雲FIREジュニア", "ガンバレクマサン"], ["B42", "16:29", "J3", "蒲生ファイターズジュニア", "TRICK SQUARE ジュニア"], ["A43", "16:38", "J3", "滋賀Jr.キッズ", "島デビチビターズ"], ["B43", "16:38", "PF", "ガンバベアーズパパ", "DEVILSWINGS"], ["A44", "16:47", "U15", "R-CONNECT", "Rush"], ["B44", "16:47", "PF", "DANSEI EAGLE", "わいわいソウルパパ"], ["A45", "16:56", "M2", "三雲FIREプリンセス", "ガンバベアーズママ"], ["B45", "16:56", "M2", "甲賀流忍者SASUKEママ", "マ・トリックスと狼"], ["A46", "17:05", "U15", "島ジェネシス", "甲賀流忍者火影"], ["B46", "17:05", "M1", "Rush Mama", "松井軍団"], ["A47", "17:14", "M1", "JO SEI EAGLE", "ママデビ"], ["B47", "17:14", "J1", "6ネンズチビ", "SOUL MAX池田Jr"], ["A48", "17:23", "PF", "DEVILSWINGS", "甲賀流忍者パパ&ママ"], ["B48", "17:23", "PF", "6ネンズダディ", "わいわいソウルパパ"], ["A49", "17:32", "PF", "ガンバベアーズパパ", "DANSEI EAGLE"], ["A50", "17:41", "PF", "6ネンズダディ", "DEVILSWINGS"], ["B49", "17:41", "PF", "わいわいソウルパパ", "甲賀流忍者パパ&ママ"]];
+
+// リーグ
+var LG={
+ OA:{nm:'オフィシャル OA',sh:'OA',cat:'OF'},OB:{nm:'オフィシャル OB',sh:'OB',cat:'OF'},
+ U15:{nm:'U-15',sh:'U-15',cat:'U15'},D1G:{nm:'D1G（小学生女子）',sh:'D1G',cat:'D1G'},
+ J1:{nm:'ジュニア①',sh:'ジュニア①',cat:'JR'},J2:{nm:'ジュニア②',sh:'ジュニア②',cat:'JR'},J3:{nm:'ジュニア③',sh:'ジュニア③',cat:'JR'},
+ PF:{nm:'パパ&ふれあい',sh:'パパ&ふれあい',cat:'PF'},M1:{nm:'ママ①',sh:'ママ①',cat:'MM'},M2:{nm:'ママ②',sh:'ママ②',cat:'MM'},
+ LT:{nm:'リトル',sh:'リトル',cat:'LT'}};
+var CAT=[['OF','オフィシャル',['OA','OB']],['U15','U-15',['U15']],['JR','ジュニア',['J1','J2','J3']],['MM','ママ',['M1','M2']],['PF','パパ&ふれあい',['PF']],['LT','リトル',['LT']],['D1G','D1G',['D1G']]];
+var CATNM={};CAT.forEach(function(c){CATNM[c[0]]=c[1]});
+var SIDE={G:{nm:'東軍',pf:'岐阜'},S:{nm:'西軍',pf:'滋賀'}};
+var PM=MS.map(function(r){return {key:r[0],court:r[0][0],no:+r[0].slice(1),time:r[1],lg:r[2],cat:LG[r[2]].cat,a:r[3],b:r[4],same:PREF[r[3]]===PREF[r[4]]}});
+var BYK={};PM.forEach(function(m){BYK[m.key]=m});
+var TIMES=[];PM.forEach(function(m){if(TIMES.indexOf(m.time)<0)TIMES.push(m.time)});
+var LUNCH_AFTER='11:53';
+
+/* ---------- 状態 ---------- */
+var state={scores:{},adj:{}}, sb=null, cred=null, loaded=false, online=false, loadError='', VIS=null, lastSync='';
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+try{cred=JSON.parse(ls('sg26-cred')||'null')}catch(e){cred=null}
+var tab=ss('sg-tab')||'top', filter=ls('sg-filter')||'', dview=ls('sg-div')||'', lview=ls('sg-ldiv')||'OF', efil=ss('sg-efil')||'all';
+if(!CATNM[lview])lview='OF';
+function isAdmin(){return !!cred}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sc(k){var v=state.scores[k];return v&&typeof v.a==='number'&&typeof v.b==='number'?v:null}
+function winA(v){if(!v)return null;return v.a>v.b?true:v.b>v.a?false:null}
+function chip(n){var p=PREF[n];return p?'<i class="sd '+p+'" title="'+SIDE[p].nm+'（'+SIDE[p].pf+'）">'+(p==='G'?'東':'西')+'</i>':''}
+
+/* ---------- 計算 ---------- */
+function compute(){
+  var st={},h2h={},cnt={},fin={},war={G:{w:0,d:0,inn:0},S:{w:0,d:0,inn:0},n:0,done:0,total:0,cat:{}};
+  CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0}});
+  Object.keys(LT).forEach(function(l){cnt[l]=0;fin[l]=0;LT[l].forEach(function(n){st[l+'|'+n]={n:n,l:l,p:0,w:0,l2:0,d:0,pts:0,inn:0,opp:0}})});
+  PM.forEach(function(m){cnt[m.lg]++;var wc=war.cat[m.cat];if(!m.same){war.total++;wc.total++}
+    var v=sc(m.key);if(!v)return;fin[m.lg]++;
+    var a=st[m.lg+'|'+m.a],b=st[m.lg+'|'+m.b];a.p++;b.p++;a.inn+=v.a;a.opp+=v.b;b.inn+=v.b;b.opp+=v.a;
+    if(v.a>v.b){a.w++;b.l2++}else if(v.b>v.a){b.w++;a.l2++}else{a.d++;b.d++}
+    h2h[m.lg+'|'+m.a+'|'+m.b]=[v.a,v.b];h2h[m.lg+'|'+m.b+'|'+m.a]=[v.b,v.a];
+    if(!m.same){war.done++;wc.n++;var pa=PREF[m.a],pb=PREF[m.b];war[pa].inn+=v.a;war[pb].inn+=v.b;
+      if(v.a===v.b){war.G.d++;war.S.d++;wc.d++}else{var wp=v.a>v.b?pa:pb;war[wp].w++;wc[wp]++}}});
+  Object.keys(st).forEach(function(k){var r=st[k];r.pts=r.w*2+r.d});
+  function hh(x,y){var r=h2h[x.l+'|'+x.n+'|'+y.n];return r&&r[0]!==r[1]?(r[0]>r[1]?-1:1):0}
+  function cmp(x,y){return (y.pts-x.pts)||(y.inn-x.inn)||hh(x,y)||(x.opp-y.opp)}
+  var lg={},done={};
+  Object.keys(LT).forEach(function(l){
+    var arr=LT[l].map(function(n){return st[l+'|'+n]});
+    arr.sort(function(x,y){return cmp(x,y)||((+state.adj[l+'|'+y.n]||0)-(+state.adj[l+'|'+x.n]||0))||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
+    arr.forEach(function(r,i){r.rank=i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)})});
+    done[l]=cnt[l]>0&&fin[l]===cnt[l];lg[l]=arr});
+  var played=0;PM.forEach(function(m){if(sc(m.key))played++});
+  return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin};
+}
+
+/* ---------- 部品 ---------- */
+var ICON={
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+  sched:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg>',
+  league:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M9 4v16"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
+  entry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>'
+};
+function daysLeft(){var now=new Date(),d=new Date(2026,11,6);var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.round((d-t)/864e5)}
+function countChip(){var n=daysLeft();if(n>0)return '<span class="count">決戦まで あと<b>'+n+'</b>日</span>';if(n===0)return '<span class="count">⚔️ 本日決戦！</span>';return '<span class="count">ご来場ありがとうございました</span>'}
+function seg(id,cur,items){return '<div class="seg" role="group">'+items.map(function(it){return '<button type="button" data-seg="'+id+'" data-v="'+it[0]+'" aria-pressed="'+(cur===it[0])+'">'+it[1]+'</button>'}).join('')+'</div>'}
+function teamOpts(ph){return '<option value="">'+(ph||'全チームを表示')+'</option>'+CAT.map(function(c){return '<optgroup label="'+c[1]+'">'+c[2].map(function(l){return LT[l].map(function(n){return '<option value="'+esc(n)+'"'+(filter===n?' selected':'')+'>'+esc(n)+'</option>'}).join('')}).join('')+'</optgroup>'}).join('')}
+function catOpts(){return '<option value="">全部門</option>'+CAT.map(function(c){return '<option value="'+c[0]+'"'+(dview===c[0]?' selected':'')+'>'+c[1]+'</option>'}).join('')}
+
+/* ---------- 東西 合戦 ---------- */
+function warBar(w){var g=w.G.w,s=w.S.w,t=g+s,pg=t?g/t*100:50;
+  return '<div class="war"><div class="war-side G"><span class="war-k">東軍</span><b>'+g+'</b><small>岐阜</small></div><div class="war-vs">勝</div><div class="war-side S"><span class="war-k">西軍</span><b>'+s+'</b><small>滋賀</small></div>'+
+   '<div class="war-bar'+(t?'':' z')+'" aria-label="東軍 '+g+'勝・西軍 '+s+'勝"><span class="g" style="width:'+pg.toFixed(1)+'%"></span><span class="s" style="width:'+(100-pg).toFixed(1)+'%"></span>'+(t?'<i style="left:'+pg.toFixed(1)+'%"></i>':'')+'</div>'+
+   '<p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了'+(w.G.d?'・引き分け '+w.G.d:'')+'</p></div>'}
+function hero(C){
+  var w=C.war,lead=w.G.w>w.S.w?'G':w.S.w>w.G.w?'S':'',all=w.done===w.total&&w.total>0;
+  return '<section class="hero"><div class="nobori G" aria-hidden="true"><span>東軍</span></div><div class="nobori S" aria-hidden="true"><span>西軍</span></div>'+
+   '<div class="hero-t"><small>岐阜県 × 滋賀県 ドッジボール東西対抗戦</small><h1>関ケ原合戦<span>2026</span></h1>'+countChip()+'</div>'+warBar(w)+
+   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！</div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+Math.abs(w.G.w-w.S.w)+' 勝リード</p>':'')+
+   '</section>';
+}
+function catWar(C){
+  return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.G+x.S,pg=t?x.G/t*100:50;
+    return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="G">'+x.G+'</b><div class="cw-bar'+(t?'':' z')+'"><span class="g" style="width:'+pg.toFixed(1)+'%"></span><span class="s" style="width:'+(100-pg).toFixed(1)+'%"></span></div><b class="S">'+x.S+'</b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
+   '<p class="note">数字は勝ち数。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
+}
+function leaders(C){
+  return '<div class="card"><h2>各リーグの首位</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
+    return '<div class="ld-r'+(C.done[l]?' fix':'')+'"><span class="ld-l">'+LG[l].nm+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(C.done[l]?'<em>優勝</em>':on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')}).join('')+'</div></div>';
+}
+function recent(){
+  var a=PM.filter(function(m){return sc(m.key)}).sort(function(x,y){var tx=state.scores[x.key].t||'',ty=state.scores[y.key].t||'';return tx<ty?1:tx>ty?-1:0}).slice(0,6);
+  if(!a.length)return '';
+  return '<div class="card"><h2>最新の結果</h2><div class="mlist">'+a.map(function(m){return matchHTML(m,false,true)}).join('')+'</div><button type="button" class="btn ghost" data-tab="sched">すべての試合を見る →</button></div>';
+}
+function viewTop(C){return hero(C)+catWar(C)+recent()+leaders(C)+
+  '<div class="card"><dl class="info"><dt>日時</dt><dd>令和8年12月6日（日）9:00〜</dd><dt>会場</dt><dd>池田町総合体育館（2面）</dd><dt>主催</dt><dd>岐阜県ドッジボール協会・滋賀県ドッジボール協会</dd></dl><button type="button" class="btn share-big" data-share>'+ICON.share+' このページをシェアする</button></div>'}
+
+/* ---------- 試合進行 ---------- */
+function rowHTML(name,s,w){return '<div class="row'+(w?' w':'')+(filter&&name===filter?' hl':'')+'"><span class="tn">'+chip(name)+esc(name)+'</span><span class="sc">'+(s==null?'–':s)+'</span></div>'}
+function matchHTML(m,now,showTime){
+  if(!m)return '<div class="match empty"></div>';
+  var v=sc(m.key),aw=winA(v),inv=(filter&&!(m.a===filter||m.b===filter))||(dview&&m.cat!==dview);
+  return '<div class="match c'+m.court+(inv?' dim':'')+(now?' now':'')+'"><div class="tags"><span class="no">'+m.key+'</span><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span>'+(showTime?'<span class="tm">'+m.time+'</span>':'')+(m.same?'<span class="same">同県</span>':'')+(now?'<span class="pill">次の試合</span>':'')+'</div>'+
+   rowHTML(m.a,v?v.a:null,aw===true)+rowHTML(m.b,v?v.b:null,aw===false)+(v&&v.a===v.b?'<div class="ref">引き分け</div>':'')+'</div>';
+}
+function nextKeys(){var n={};['A','B'].forEach(function(c){for(var i=0;i<PM.length;i++){var m=PM[i];if(m.court===c&&!sc(m.key)){n[m.key]=1;break}}});return n}
+function viewSched(C){
+  var nx=nextKeys();
+  var h='<div class="hd"><h2>試合進行表</h2><p class="note">'+C.played+' / '+PM.length+' 試合終了。1試合9分、2コートで進行します。数字は試合終了時の内野人数です。<i class="sd G">東</i>＝東軍（岐阜）、<i class="sd S">西</i>＝西軍（滋賀）。</p>'+
+   '<div class="fil"><select id="div-filter" class="sel" aria-label="部門で絞り込む">'+catOpts()+'</select><select id="team-filter" class="sel" aria-label="チームで絞り込む">'+teamOpts()+'</select></div></div>';
+  h+='<div class="courthead" aria-hidden="true"><span class="a">Aコート</span><span class="b">Bコート</span></div>';
+  function show(list){if(!filter&&!dview)return true;return list.some(function(m){return m&&(!filter||m.a===filter||m.b===filter)&&(!dview||m.cat===dview)})}
+  var any=false;
+  TIMES.forEach(function(t){
+    var A=PM.filter(function(m){return m.time===t&&m.court==='A'})[0]||null,B=PM.filter(function(m){return m.time===t&&m.court==='B'})[0]||null;
+    if(show([A,B])){any=true;h+='<section class="slot"><div class="slot-h"><span class="time">'+t+'</span></div><div class="courts">'+matchHTML(A,A&&nx[A.key])+matchHTML(B,B&&nx[B.key])+'</div></section>'}
+    if(t===LUNCH_AFTER&&!filter&&!dview)h+='<div class="break"><div>🍙 昼休憩 12:02〜13:02<small>幼児の部（6ネンズひよこ・JOUSEI KIDS）はお昼に行います</small></div></div>';
+  });
+  if(!any)h+='<p class="note" style="text-align:center;padding:24px 0">該当する試合がありません。</p>';
+  h+='<div class="break"><div>🏆 閉会式・表彰<small>全試合終了後</small></div></div>';
+  return h;
+}
+
+/* ---------- リーグ ---------- */
+function adjBtn(l,n){var k=l+'|'+n,a=+state.adj[k]||0;return '<span class="adj"><button type="button" class="mini" data-adj="'+esc(k)+'" data-d="0.1">上にする</button>'+(a?'<button type="button" class="mini" data-adj="'+esc(k)+'" data-d="0">戻す</button>':'')+'</span>'}
+var NUMS='①②③④⑤⑥⑦⑧';
+function leagueCard(C,l){
+  var arr=C.lg[l],ts=LT[l];
+  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野</th><th>相手<br>内野</th></tr></thead><tbody>'+
+   arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同点・本部判断</span>':'')+(isAdmin()&&r.tied?adjBtn(l,r.n):'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<div class="tbl-wrap"><table class="mx"><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+NUMS[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
+   ts.map(function(a,i){return '<tr><td class="name"><span class="nn">'+NUMS[i]+'</span>'+esc(a)+'</td>'+ts.map(function(b,j){if(i===j)return '<td class="diag"></td>';
+     var mm=PM.filter(function(m){return m.lg===l&&((m.a===a&&m.b===b)||(m.a===b&&m.b===a))})[0];if(!mm)return '<td class="nog"></td>';
+     var v=C.h2h[l+'|'+a+'|'+b];return v?'<td><span class="'+(v[0]>v[1]?'o':v[0]<v[1]?'x':'d')+'">'+(v[0]>v[1]?'〇':v[0]<v[1]?'×':'△')+'</span><small>'+v[0]+'-'+v[1]+'</small></td>':'<td><small class="mk">'+mm.key+'</small></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+
+   '<p class="note sm">表の空欄は対戦なし（同県同士の対戦は原則組んでいません）。数字の欄は試合番号です。</p></div>';
+  return h;
+}
+function viewLeague(C){
+  var c=CAT.filter(function(x){return x[0]===lview})[0]||CAT[0];
+  var h='<div class="hd"><h2>リーグ順位</h2>'+seg('lview',c[0],CAT.map(function(x){return [x[0],x[1]]}))+
+   '<p class="note">勝ち2点・引き分け1点・負け0点。勝点が同じときは ①味方内野人数の合計が多い ②直接対戦の勝者 ③相手内野人数の合計が少ない の順で並べ、それでも決まらなければ本部が判断します。</p></div>';
+  c[2].forEach(function(l){h+=leagueCard(C,l)});
+  return h;
+}
+
+/* ---------- 要項 ---------- */
+function viewInfo(){
+  function ul(a){return '<ul class="rules">'+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
+  var nT=0;Object.keys(LT).forEach(function(l){nT+=LT[l].length});
+  return '<div class="card"><h2>大会要項</h2><dl class="info">'+
+   '<dt>大会名</dt><dd>関ケ原合戦2026</dd><dt>日時</dt><dd>令和8年12月6日（日）9:00〜16:30（予定）</dd>'+
+   '<dt>会場</dt><dd>池田町総合体育館<br>岐阜県揖斐郡池田町小寺722-1<br><a href="https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E7%94%B0%E7%94%BA%E7%B7%8F%E5%90%88%E4%BD%93%E8%82%B2%E9%A4%A8" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd>'+
+   '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>後援</dt><dd>岐阜新聞・岐阜放送</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
+   '<dt>参加料</dt><dd>決まり次第お知らせします</dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
+   '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>東軍（岐阜県）×西軍（滋賀県）</b>の東西対抗戦です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
+  '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
+    return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].sh+' '+LT[l].length}).join('／')+'</small>':'')+'</span></div>'}).join('')+
+   '<div class="dvt-r"><span class="dv YJ">幼児</span><span>2チーム<small>お昼に実施（対戦表には含みません）</small></span></div></div></div>'+
+  '<div class="card"><h2>注意事項</h2>'+ul(['必ず責任者（成人）の引率のもとで行動してください。','競技中のけがは、主催者で応急処置までを行います。','会場でのボール練習はできません。','応援でのメガホン・ペットボトルの使用は禁止です。','ゴミは各自でお持ち帰りください。'])+'</div>'+
+  '<div class="card"><h2>参加チーム（'+(nT+2)+'チーム）</h2><select id="team-filter2" class="sel" aria-label="チームの試合を探す">'+teamOpts('チームを選ぶと試合が見られます')+'</select>'+
+   CAT.map(function(c){return '<h3 class="tb-h">'+c[1]+'</h3>'+c[2].map(function(l){return (c[2].length>1?'<p class="tb-s">'+LG[l].nm+'</p>':'')+'<div class="teams">'+LT[l].map(function(n){return '<span class="tm'+(filter===n?' hl':'')+'">'+chip(n)+esc(n)+'</span>'}).join('')+'</div>'}).join('')}).join('')+
+   '<h3 class="tb-h">幼児</h3><div class="teams"><span class="tm"><i class="sd G">東</i>6ネンズひよこ</span><span class="tm"><i class="sd G">東</i>JOUSEI KIDS</span></div>'+
+   (filter?teamGames():'')+'</div>';
+}
+function teamGames(){var a=PM.filter(function(m){return m.a===filter||m.b===filter});if(!a.length)return '';
+  return '<h3 class="tb-h">'+esc(filter)+' の試合</h3><div class="mlist">'+a.map(function(m){return matchHTML(m,false,true)}).join('')+'</div>'}
+
+/* ---------- 管理者 ---------- */
+function viewLogin(){
+  return '<div class="card"><h2>管理者ログイン</h2><p class="note">本部で結果を入力する方だけが使います。</p><form id="login"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>';
+}
+var MOBILE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches), drafts={}, MAXN=20;
+function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v?String(v[s]):''}
+function rowState(m){var d=drafts[m.key],v=sc(m.key);if(d&&(d.a!==undefined||d.b!==undefined)){var a=cellVal(m,'a'),b=cellVal(m,'b');if(!v||String(v.a)!==a||String(v.b)!==b)return 'dirty'}return v?'saved':'empty'}
+function viewEntry(C){
+  var n=C.played;
+  var list=PM.filter(function(m){return efil==='todo'?!sc(m.key):efil==='am'?m.time<'12:30':efil==='pm'?m.time>'12:30':true});
+  var h='<div class="card"><h2>結果の入力</h2><div class="progress" aria-label="入力済み '+n+' / '+PM.length+'"><b style="width:'+(n/PM.length*100).toFixed(1)+'%"></b></div>'+
+   '<p class="note">入力済み '+n+' / '+PM.length+' 試合。数字は試合終了時の内野人数です。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存し、次の試合に進みます（2〜9と0は自動で右の欄へ移ります。10以上は「1」に続けてもう1桁）。↑↓キーで試合を移動できます。')+'</p>'+
+   seg('efil',efil,[['all','すべて'],['am','午前'],['pm','午後'],['todo','未入力だけ']])+'</div>';
+  function tbl(sub){
+    var h='<div class="etbl-wrap"><table class="etbl"><colgroup><col class="cno"><col><col class="cin"><col class="cdash"><col class="cin"><col><col class="cop"></colgroup><thead><tr><th class="c-no">試合</th><th class="c-tm r">チーム（左）</th><th class="c-in" colspan="3">内野人数</th><th class="c-tm">チーム（右）</th><th class="c-op"></th></tr></thead><tbody>';
+    var lastT='';
+    sub.forEach(function(m){var st=rowState(m),k=m.key;
+      if(lastT<=LUNCH_AFTER&&m.time>LUNCH_AFTER&&lastT)h+='<tr class="sec"><td colspan="7">昼休憩</td></tr>';lastT=m.time;
+      h+='<tr class="er '+st+' c'+m.court+'" data-row="'+k+'"><td class="c-no"><b>'+k+'</b><small>'+m.time+'</small><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span></td>'+
+       '<td class="c-tm r">'+esc(m.a)+'</td>'+
+       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-a" data-k="'+k+'" data-s="a" value="'+cellVal(m,'a')+'" aria-label="'+esc(m.a)+'の内野人数"></td><td class="c-dash">−</td>'+
+       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-b" data-k="'+k+'" data-s="b" value="'+cellVal(m,'b')+'" aria-label="'+esc(m.b)+'の内野人数"></td>'+
+       '<td class="c-tm">'+esc(m.b)+'</td>'+
+       '<td class="c-op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1">'+(st==='saved'?'保存済み':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1" aria-label="この試合の結果を消す">消す</button>':'')+'</td></tr>'});
+    return h+'</tbody></table></div>'}
+  if(MOBILE)h+=tbl(list);
+  else h+='<div class="e2col">'+['A','B'].map(function(c){return '<section class="e2c c'+c+'"><h3 class="e2h">'+c+'コート</h3>'+tbl(list.filter(function(m){return m.court===c}))+'</section>'}).join('')+'</div>';
+  return h;
+}
+function erows(k){var cur=document.querySelector('tr.er[data-row="'+k+'"]'),tb=cur&&cur.closest('table')||document;return [].slice.call(tb.querySelectorAll('tr.er'))}
+function focusNext(k){var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
+  for(var j=i+1;j<rows.length;j++){var inp=rows[j].querySelector('input.num');if(inp){inp.focus();inp.select();var r=inp.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-120)inp.scrollIntoView({block:'center'});return}}}
+function saveRow(k,goNext){
+  if(busy)return;var m=BYK[k];if(!m)return;
+  var as=cellVal(m,'a'),bs=cellVal(m,'b');
+  if(!/^\d{1,2}$/.test(as)||!/^\d{1,2}$/.test(bs)){toast('数字を2つとも入れてください');return}
+  var a=+as,b=+bs;if(a>MAXN||b>MAXN){toast('0〜'+MAXN+'の数字を入れてください');return}
+  once(rpc(P+'_save_result',{p_key:k,p_a:a,p_b:b,p_w:null}).then(function(r){if(r.error)throw r.error;state.scores[k]={a:a,b:b,t:new Date().toISOString()};delete drafts[k];render();
+    toast('保存しました：'+m.a+' '+a+' - '+b+' '+m.b);if(goNext)focusNext(k)}).catch(werr));
+}
+
+/* ---------- シェア ---------- */
+var TITLE='関ケ原合戦2026 速報',SHARE_TXT='関ケ原合戦2026（12/6・池田町総合体育館）の速報ページです';
+function pageUrl(){return location.origin+location.pathname}
+function openShare(){
+  var u=pageUrl();
+  if(navigator.share&&MOBILE){navigator.share({title:TITLE,text:SHARE_TXT,url:u}).catch(function(){});return}
+  closeShare();var el=document.createElement('div');el.className='sh-layer';
+  el.innerHTML='<div class="sh-box" role="dialog" aria-label="このページをシェア"><button type="button" class="sh-x" data-shclose aria-label="閉じる">✕</button><h2>このページをシェア</h2><p>チームの保護者・応援の方にも送ってください。</p>'+
+   '<div class="sh-qr" id="sh-qr"></div><div class="sh-url">'+esc(u)+'</div>'+
+   '<div class="sh-acts"><a class="sh-line" href="https://line.me/R/share?text='+encodeURIComponent(SHARE_TXT+'\n'+u)+'" target="_blank" rel="noopener">LINEで送る</a><button type="button" class="sh-copy" data-copy>リンクをコピー</button></div></div>';
+  document.body.appendChild(el);
+  try{if(window.qrcode){var q=qrcode(0,'M');q.addData(u);q.make();document.getElementById('sh-qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}}catch(e){}
+}
+function closeShare(){var o=document.querySelector('.sh-layer');if(o)o.remove()}
+function copyUrl(){var u=pageUrl();function ok(){toast('リンクをコピーしました')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fb)}else fb();
+  function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast(u)}t.remove()}}
+
+/* ---------- 画面 ---------- */
+var toastT=null;
+function toast(t){var el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},2600)}
+function render(){
+  var C;try{C=compute()}catch(e){console.error(e);return}
+  if(tab==='entry'&&!isAdmin())tab='login';
+  var th=document.documentElement.getAttribute('data-theme');
+  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?viewEntry(C):tab==='login'?viewLogin():viewTop(C);
+  var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['info','要項',ICON.info]];
+  if(isAdmin())tabs.push(['entry','入力',ICON.entry]);
+  var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
+  document.body.classList.toggle('wide',tab==='entry');
+  document.getElementById('app').innerHTML=
+   '<header class="top"><div class="wrap"><div class="logo"><div class="hd-ttl"><span class="mon" aria-hidden="true">⚔</span>関ケ原合戦<span class="yr">2026</span></div><div class="meta"><span class="live'+(online?' on':'')+'"></span>'+(online?'LIVE 速報中':'速報ページ')+(VIS?'<span class="visits" title="アクセス数">👀 <b>'+Number(VIS.total).toLocaleString('ja-JP')+'</b>（今日 '+Number(VIS.today).toLocaleString('ja-JP')+'）</span>':'')+'</div></div>'+
+   '<button type="button" class="sharebtn" data-share aria-label="このページをシェア">'+ICON.share+'<span>シェア</span></button><div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
+   (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
+   '<main><div class="wrap">'+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
+   '<footer><div class="wrap">'+(isAdmin()?'':'<button type="button" class="linkbtn" data-tab="login">管理者ログイン</button>')+'<span class="credit">主催：岐阜県ドッジボール協会・滋賀県ドッジボール協会</span></div></footer>'+
+   '<nav class="bottomnav" aria-label="メニュー"><div class="in">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'>'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</div></nav>';
+  window.scrollTo(0,y);
+  try{var hd=document.querySelector('header.top');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}catch(e){}
+  if(aid){var ne=document.getElementById(aid);if(ne){ne.focus({preventScroll:true});if(sel0&&ne.setSelectionRange)try{ne.setSelectionRange(sel0[0],sel0[1])}catch(x){}}}
+}
+
+/* ---------- 通信 ---------- */
+function stamp(){var d=new Date();lastSync=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function loadAll(){if(!sb)return Promise.resolve(false);
+  return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
+    if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]={a:x.a,b:x.b,t:x.updated_at}});state.scores=s;
+    var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};
+    loaded=true;loadError='';stamp();if(tab!=='login')render();return true;
+  }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所でページを開き直してください。';render();return false});
+}
+var tmr=null;function later(){clearTimeout(tmr);tmr=setTimeout(loadAll,400)}
+function subscribe(){try{sb.channel(P+'-live').on('postgres_changes',{event:'*',schema:'public',table:P+'_results'},later).subscribe(function(s){online=s==='SUBSCRIBED';render()})}catch(e){}}
+function rpc(fn,a){var o={p_id:cred&&cred.id,p_pw:cred&&cred.pw};for(var k in a)o[k]=a[k];return sb.rpc(fn,o)}
+var busy=false;function once(p){busy=true;return p.then(function(){busy=false},function(){busy=false})}
+function werr(e){console.error(e);toast('保存できませんでした。電波を確認してもう一度押してください')}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-th]');if(t){var v=t.getAttribute('data-th');document.documentElement.setAttribute('data-theme',v);ls('sg-theme',v);render();return}
+  t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');ss('sg-tab',tab==='login'?'top':tab);render();window.scrollTo(0,0);if(tab==='entry')focusFirst();return}
+  t=e.target.closest('[data-seg]');if(t){var k=t.getAttribute('data-seg'),v2=t.getAttribute('data-v');if(k==='lview'){lview=v2;ls('sg-ldiv',v2)}if(k==='efil'){efil=v2;ss('sg-efil',v2);render();focusFirst();return}render();return}
+  if(e.target.closest('#logout')){cred=null;ls('sg26-cred',null);tab='top';render();toast('ログアウトしました');return}
+  if(e.target.closest('[data-share]')){openShare();return}
+  if(e.target.closest('[data-shclose]')||e.target.classList.contains('sh-layer')){closeShare();return}
+  if(e.target.closest('[data-copy]')){copyUrl();return}
+  if(!isAdmin()||busy)return;
+  t=e.target.closest('[data-save]');if(t){saveRow(t.getAttribute('data-save'),true);return}
+  t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=BYK[dk];if(!window.confirm(dk+' '+dm.a+' × '+dm.b+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
+  t=e.target.closest('[data-adj]');if(t){var code=t.getAttribute('data-adj'),adj={};for(var q in state.adj)adj[q]=state.adj[q];var dd=+t.getAttribute('data-d');if(dd)adj[code]=(+adj[code]||0)+dd;else delete adj[code];
+    once(rpc(P+'_save_adj',{p_adj:adj}).then(function(r){if(r.error)throw r.error;state.adj=adj;render();toast('順位を調整しました')}).catch(werr));return}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='team-filter'||e.target.id==='team-filter2'){filter=e.target.value;ls('sg-filter',filter);render();return}
+  if(e.target.id==='div-filter'){dview=e.target.value;ls('sg-div',dview);render();return}
+});
+function markRow(k){var tr=document.querySelector('tr[data-row="'+k+'"]');var m=BYK[k];if(!tr||!m)return;var st=rowState(m);tr.classList.remove('saved','dirty','empty');tr.classList.add(st);var b=tr.querySelector('.sv');if(b)b.textContent=st==='saved'?'保存済み':'保存'}
+document.addEventListener('input',function(e){var t=e.target;if(!t.classList||!t.classList.contains('num'))return;var v=t.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/\D/g,'').slice(0,2);if(v!==t.value)t.value=v;var k=t.getAttribute('data-k'),sd=t.getAttribute('data-s');drafts[k]=drafts[k]||{};drafts[k][sd]=v;markRow(k);
+  var full=v!==''&&(v.length===2||v==='0'||(+v)*10>MAXN);if(!full)return;
+  if(sd==='a'){var nb=document.getElementById('in-'+k+'-b');if(nb){nb.focus();nb.select()}return}
+  if(MOBILE){if(cellVal(BYK[k],'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}focusNext(k);saveRow(k,false)}});
+document.addEventListener('keydown',function(e){var t=e.target;if(e.isComposing||!t.getAttribute||!t.getAttribute('data-k'))return;var k=t.getAttribute('data-k'),sd=t.getAttribute('data-s');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();moveRow(k,sd,e.key==='ArrowDown'?1:-1);return}
+  if(e.key!=='Enter')return;e.preventDefault();
+  if(sd==='a'){var nb=document.getElementById('in-'+k+'-b');if(nb){nb.focus();nb.select()}return}
+  var m=BYK[k];if(cellVal(m,'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}if(cellVal(m,'b')==='')return;
+  saveRow(k,true)});
+function moveRow(k,sd,d){var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
+  for(var j=i+d;j>=0&&j<rows.length;j+=d){var inp=rows[j].querySelector('input.num[data-s="'+sd+'"]');if(inp){inp.focus();inp.select();inp.scrollIntoView({block:'nearest'});return}}}
+function focusFirst(){if(MOBILE)return;var rows=document.querySelectorAll('tr.er.empty,tr.er.dirty');for(var i=0;i<rows.length;i++){var inp=rows[i].querySelector('input.num');if(inp){inp.focus();inp.select();inp.scrollIntoView({block:'center'});return}}}
+document.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('num'))e.target.select()});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='login')return;e.preventDefault();
+  var id=document.getElementById('lid').value.trim(),pw=document.getElementById('lpw').value;
+  if(!sb){toast('接続の準備ができていません');return}
+  sb.rpc(P+'_login',{p_id:id,p_pw:pw}).then(function(r){
+    if(r.error||!r.data){toast('IDかパスワードが違います');return}
+    cred={id:id,pw:pw};ls('sg26-cred',JSON.stringify(cred));tab='entry';ss('sg-tab','entry');render();loadAll();window.scrollTo(0,0);focusFirst();toast('ログインしました');
+  },function(){toast('ログインできませんでした。電波を確認してください')});
+});
+
+/* ---------- 起動 ---------- */
+render();if(tab==='entry')setTimeout(focusFirst,50);
+if(!CFG.SUPABASE_URL||!window.supabase){loadError='接続の準備ができていません。';render()}
+else{
+  sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
+  var fresh=!ss('sg-visited');sb.rpc(P+'_hit',{p_inc:fresh}).then(function(r){if(r&&!r.error&&r.data){if(fresh)ss('sg-visited','1');VIS=r.data;render()}},function(){});
+  loadAll();subscribe();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)loadAll()});
+  setInterval(function(){if(!document.hidden)loadAll()},30000);
+}
+})();
