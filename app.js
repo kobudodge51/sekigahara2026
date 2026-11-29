@@ -81,6 +81,7 @@ var ICON={
   sched:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg>',
   league:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M9 4v16"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
+  money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h4M15 12v5M13 14.5h4"/></svg>',
   entry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>',
@@ -252,6 +253,57 @@ function saveRow(k,goNext){
     toast('保存しました：'+m.a+' '+a+' - '+b+' '+m.b);if(goNext)focusNext(k)}).catch(werr));
 }
 
+/* ---------- 大会収支（管理者だけ） ---------- */
+var BUD=null,budT=null,budSaved=true;
+function budDefault(){var o=[];for(var i=0;i<10;i++)o.push({nm:'',v:''});return {feeA:2000,feeJ:3000,venue:30000,ballO:{n:'',p:''},ballS:{n:'',p:''},tape:'',bento:'',equip:'',other:o,inc:[{nm:'',v:''},{nm:'',v:''},{nm:'',v:''}]}}
+function budMerge(d){var b=budDefault();if(d&&typeof d==='object'){for(var k in b){if(d[k]!==undefined&&d[k]!==null)b[k]=d[k]}while(b.other.length<10)b.other.push({nm:'',v:''});while(b.inc.length<3)b.inc.push({nm:'',v:''})}return b}
+function loadBudget(){if(!sb||!isAdmin())return;rpc(P+'_get_budget',{}).then(function(r){if(r.error)throw r.error;BUD=budMerge(r.data);if(tab==='money')render()}).catch(function(e){console.error(e);if(!BUD){BUD=budDefault();try{var x=JSON.parse(ls('sg26-budget')||'null');if(x)BUD=budMerge(x)}catch(_){}}if(tab==='money')render()})}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function num(v){v=String(v==null?'':v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[^\d.\-]/g,'');return +v||0}
+var ADULT_L=['M1','M2','PF'],JUN_L=['OA','OB','U15','J1','J2','J3','LT'];
+function teamsIn(ls_){var n=0;ls_.forEach(function(l){n+=LT[l].length});return n}
+function budCalc(b){var nA=teamsIn(ADULT_L),nJ=teamsIn(JUN_L),fA=nA*num(b.feeA),fJ=nJ*num(b.feeJ),incO=0;b.inc.forEach(function(x){incO+=num(x.v)});
+  var bO=num(b.ballO.n)*num(b.ballO.p),bS=num(b.ballS.n)*num(b.ballS.p),oth=0;b.other.forEach(function(x){oth+=num(x.v)});
+  var inc=fA+fJ+incO,exp=num(b.venue)+bO+bS+num(b.tape)+num(b.bento)+num(b.equip)+oth;
+  return {nA:nA,nJ:nJ,fA:fA,fJ:fJ,incO:incO,bO:bO,bS:bS,ball:bO+bS,oth:oth,inc:inc,exp:exp,bal:inc-exp}}
+function bIn(path,val,ph,wide){return '<input class="bud'+(wide?' w':'')+'" type="text" '+(wide?'':'inputmode="numeric" ')+'data-b="'+path+'" value="'+esc(val==null?'':val)+'" placeholder="'+(ph||'0')+'" autocomplete="off">'}
+function viewMoney(){
+  if(!BUD){loadBudget();return '<div class="card"><h2>大会収支</h2><p class="note">読み込み中です…</p></div>'}
+  var b=BUD,c=budCalc(b);
+  var h='<div class="card money"><h2>大会収支</h2><p class="note">数字を入れると自動で計算・保存されます（管理者だけが見られます）。<span id="bud-st" class="bud-st">'+(budSaved?'保存済み':'保存中…')+'</span></p>'+
+   '<div class="bud-sum"><div><small>収入</small><b id="bs-inc">'+yen(c.inc)+'</b></div><div><small>支出</small><b id="bs-exp">'+yen(c.exp)+'</b></div><div class="bal'+(c.bal<0?' neg':'')+'" id="bs-balw"><small>差し引き</small><b id="bs-bal">'+(c.bal<0?'▲':'')+yen(Math.abs(c.bal))+'</b></div></div></div>';
+  h+='<div class="card money"><h3>収入</h3><table class="bt"><tbody>'+
+   '<tr class="cr"><th>参加費（大人）<small>ママ・パパ&ふれあい '+c.nA+'チーム</small></th><td class="calc">'+c.nA+' × '+bIn('feeA',b.feeA)+' 円</td><td class="r" id="bc-fA">'+yen(c.fA)+'</td></tr>'+
+   '<tr class="cr"><th>参加費（中学生以下）<small>オフィシャル・U-15・ジュニア・リトル '+c.nJ+'チーム</small></th><td class="calc">'+c.nJ+' × '+bIn('feeJ',b.feeJ)+' 円</td><td class="r" id="bc-fJ">'+yen(c.fJ)+'</td></tr>'+
+   '<tr class="mute"><th>D1G・幼児<small>'+(LT.D1G.length+2)+'チーム</small></th><td class="calc">参加費なし</td><td class="r">0円</td></tr>'+
+   b.inc.map(function(x,i){return '<tr><th colspan="2">'+bIn('inc.'+i+'.nm',x.nm,'その他の収入（例：協賛金）',true)+'</th><td class="r">'+bIn('inc.'+i+'.v',x.v)+'</td></tr>'}).join('')+
+   '<tr class="tot"><th>収入 合計</th><td></td><td class="r" id="bt-inc">'+yen(c.inc)+'</td></tr></tbody></table></div>';
+  h+='<div class="card money"><h3>支出</h3><table class="bt"><tbody>'+
+   '<tr><th>会場費</th><td></td><td class="r">'+bIn('venue',b.venue)+'</td></tr>'+
+   '<tr class="cr"><th>オフィシャル球</th><td class="calc">'+bIn('ballO.n',b.ballO.n)+' 球 × '+bIn('ballO.p',b.ballO.p)+' 円</td><td class="r" id="bc-bO">'+yen(c.bO)+'</td></tr>'+
+   '<tr class="cr"><th>シニアボール</th><td class="calc">'+bIn('ballS.n',b.ballS.n)+' 球 × '+bIn('ballS.p',b.ballS.p)+' 円</td><td class="r" id="bc-bS">'+yen(c.bS)+'</td></tr>'+
+   '<tr class="sub"><th>ボール代 小計</th><td></td><td class="r" id="bc-ball">'+yen(c.ball)+'</td></tr>'+
+   '<tr><th>テープ代</th><td></td><td class="r">'+bIn('tape',b.tape)+'</td></tr>'+
+   '<tr><th>弁当代</th><td></td><td class="r">'+bIn('bento',b.bento)+'</td></tr>'+
+   '<tr><th>備品代</th><td></td><td class="r">'+bIn('equip',b.equip)+'</td></tr>'+
+   b.other.map(function(x,i){return '<tr><th colspan="2">'+bIn('other.'+i+'.nm',x.nm,'その他'+(i+1)+'（項目名）',true)+'</th><td class="r">'+bIn('other.'+i+'.v',x.v)+'</td></tr>'}).join('')+
+   '<tr class="tot"><th>支出 合計</th><td></td><td class="r" id="bt-exp">'+yen(c.exp)+'</td></tr></tbody></table></div>';
+  h+='<div class="card money"><h3>差し引き</h3><table class="bt"><tbody><tr><th>収入 合計</th><td></td><td class="r" id="bt-inc2">'+yen(c.inc)+'</td></tr><tr><th>支出 合計</th><td></td><td class="r" id="bt-exp2">'+yen(c.exp)+'</td></tr><tr class="tot"><th>差し引き（収入−支出）</th><td></td><td class="r" id="bt-bal">'+(c.bal<0?'▲':'')+yen(Math.abs(c.bal))+'</td></tr></tbody></table>'+
+   '<button type="button" class="btn ghost" data-budreset>入力をすべて消す</button></div>';
+  return h;
+}
+function budSet(path,v){var ps=path.split('.'),o=BUD;for(var i=0;i<ps.length-1;i++)o=o[ps[i]];o[ps[ps.length-1]]=v}
+function budUpd(){var c=budCalc(BUD);function t(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+  var bal=(c.bal<0?'▲':'')+yen(Math.abs(c.bal));
+  t('bs-inc',yen(c.inc));t('bs-exp',yen(c.exp));t('bs-bal',bal);t('bc-fA',yen(c.fA));t('bc-fJ',yen(c.fJ));t('bc-bO',yen(c.bO));t('bc-bS',yen(c.bS));t('bc-ball',yen(c.ball));
+  t('bt-inc',yen(c.inc));t('bt-exp',yen(c.exp));t('bt-inc2',yen(c.inc));t('bt-exp2',yen(c.exp));t('bt-bal',bal);
+  var w=document.getElementById('bs-balw');if(w)w.classList.toggle('neg',c.bal<0)}
+function budSave(){budSaved=false;var st=document.getElementById('bud-st');if(st)st.textContent='保存中…';try{ls('sg26-budget',JSON.stringify(BUD))}catch(e){}
+  clearTimeout(budT);budT=setTimeout(function(){rpc(P+'_save_budget',{p_budget:BUD}).then(function(r){if(r.error)throw r.error;budSaved=true;var s2=document.getElementById('bud-st');if(s2)s2.textContent='保存済み'}).catch(function(e){console.error(e);var s3=document.getElementById('bud-st');if(s3)s3.textContent='この端末にだけ保存（通信できませんでした）'})},700)}
+document.addEventListener('input',function(e){var t=e.target;if(!t.classList||!t.classList.contains('bud')||!BUD)return;var path=t.getAttribute('data-b'),v=t.value;
+  if(!t.classList.contains('w')){var nv=v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[^\d]/g,'');if(nv!==v)t.value=nv;v=nv}
+  budSet(path,v);budUpd();budSave()});
+
 /* ---------- シェア ---------- */
 var TITLE='関ケ原合戦2026 速報',SHARE_TXT='関ケ原合戦2026（12/6・池田町総合体育館）の速報ページです';
 function pageUrl(){return location.origin+location.pathname}
@@ -277,9 +329,9 @@ function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
   var th=document.documentElement.getAttribute('data-theme');
-  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='login'?viewLogin():viewTop(C);
+  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='money'&&isAdmin()?viewMoney():tab==='login'?viewLogin():viewTop(C);
   var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['info','要項',ICON.info]];
-  if(isAdmin())tabs.push(['entry','入力',ICON.entry]);
+  if(isAdmin()){tabs.push(['entry','入力',ICON.entry]);tabs.push(['money','収支',ICON.money])}
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
   document.body.classList.toggle('wide',tab==='entry');
   document.getElementById('app').innerHTML=
@@ -300,6 +352,7 @@ function loadAll(){if(!sb)return Promise.resolve(false);
   return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
     if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]={a:x.a,b:x.b,w:x.w||null,t:x.updated_at}});state.scores=s;
     var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};var wasHide=state.hide;state.hide=!!d.hide;if(loaded&&wasHide!==state.hide&&!isAdmin())toast(state.hide?'東西ポイントは閉会式まで非公開になりました':'東西ポイントを公開しました！');
+    if(isAdmin()&&!BUD)loadBudget();
     loaded=true;loadError='';stamp();if(tab!=='login')render();return true;
   }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所でページを開き直してください。';render();return false});
 }
@@ -314,11 +367,12 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-th]');if(t){var v=t.getAttribute('data-th');document.documentElement.setAttribute('data-theme',v);ls('sg-theme',v);render();return}
   t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');ss('sg-tab',tab==='login'?'top':tab);render();window.scrollTo(0,0);if(tab==='entry')focusFirst();return}
   t=e.target.closest('[data-seg]');if(t){var k=t.getAttribute('data-seg'),v2=t.getAttribute('data-v');if(k==='lview'){lview=v2;ls('sg-ldiv',v2)}if(k==='efil'){efil=v2;ss('sg-efil',v2);render();focusFirst();return}render();return}
-  if(e.target.closest('#logout')){cred=null;ls('sg26-cred',null);tab='top';render();toast('ログアウトしました');return}
+  if(e.target.closest('#logout')){BUD=null;cred=null;ls('sg26-cred',null);tab='top';render();toast('ログアウトしました');return}
   if(e.target.closest('[data-share]')){openShare();return}
   if(e.target.closest('[data-shclose]')||e.target.classList.contains('sh-layer')){closeShare();return}
   if(e.target.closest('[data-copy]')){copyUrl();return}
   if(!isAdmin()||busy)return;
+  if(e.target.closest('[data-budreset]')){if(!window.confirm('収支の入力をすべて消して、最初の状態に戻します。よろしいですか？'))return;BUD=budDefault();render();budSave();toast('収支の入力を消しました');return}
   t=e.target.closest('[data-hide]');if(t){var hv=t.getAttribute('data-hide')==='1';if(!window.confirm(hv?'一般の画面で東西ポイントを隠します。よろしいですか？':'東西ポイントを一般に公開します。よろしいですか？'))return;once(rpc(P+'_set_hide',{p_hide:hv}).then(function(r){if(r.error)throw r.error;state.hide=hv;render();toast(hv?'東西ポイントを隠しました':'東西ポイントを公開しました')}).catch(werr));return}
   t=e.target.closest('[data-vw]');if(t){var vk=t.getAttribute('data-vw');drafts[vk]=drafts[vk]||{};drafts[vk].w=t.getAttribute('data-v');render();return}
   t=e.target.closest('[data-save]');if(t){saveRow(t.getAttribute('data-save'),true);return}
