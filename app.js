@@ -6,7 +6,7 @@ var P='sg26';
 /* ---------- 大会データ（タイムテーブル最終版より） ---------- */
 var LT={"D1G": ["SUPERBUTTERFLY", "Rush Carina"], "U15": ["Feujon Jr.", "島ジェネシス", "ガンバNexus", "R-CONNECT", "Rush", "甲賀流忍者火影"], "J1": ["ガンバレクマサン", "6ネンズチビ", "SOUL MAX池田Jr", "S.H SUNS Jr", "三雲FIREジュニア"], "J2": ["ひだ闘球Monsters", "プラネット", "ガンバベアーズjr", "甲賀流忍者NARUTO", "レイクイーストファイヤーズSP"], "J3": ["わくわくソウル", "TRICK SQUARE ジュニア", "島デビチビターズ", "滋賀Jr.キッズ", "BLUE SPIRITS Jr", "蒲生ファイターズジュニア"], "PF": ["DANSEI EAGLE", "6ネンズダディ", "ガンバベアーズパパ", "わいわいソウルパパ", "DEVILSWINGS", "甲賀流忍者パパ&ママ"], "M1": ["わいわいソウルママ", "ママデビ", "JO SEI EAGLE", "松井軍団", "ママSUNS", "Rush Mama"], "M2": ["6ネンズプリンセス", "マ・トリックスと狼", "ひだマーマータン", "ガンバベアーズママ", "三雲FIREプリンセス", "甲賀流忍者SASUKEママ"], "LT": ["島デビちびチビターズ", "ガンバレクマサンB", "JOUSEI EAGLE りとる", "蒲生ファイターズリトル", "滋賀Jr.リトル", "BLUEリトル"], "OA": ["島デビルズ", "GOLDENWINGS", "TRICK SQUARE", "蒲生ファイターズ", "BLUE SPIRITS", "滋賀Jr.スポーツクラブ"], "OB": ["ガンバベアーズ", "SOUL MAX池田", "JOUSEI EAGLE", "6ネンズ98", "三雲FIREアタッカーズ", "S.H SUNS", "レイクイーストファイヤーズ", "甲賀流忍者SASUKE"]};
 var PREF={"Rush Carina": "S", "SUPERBUTTERFLY": "G", "Feujon Jr.": "G", "島ジェネシス": "G", "ガンバNexus": "G", "Rush": "S", "R-CONNECT": "G", "甲賀流忍者火影": "S", "S.H SUNS Jr": "S", "ガンバレクマサン": "G", "三雲FIREジュニア": "S", "6ネンズチビ": "G", "SOUL MAX池田Jr": "G", "甲賀流忍者NARUTO": "S", "ひだ闘球Monsters": "G", "プラネット": "G", "わくわくソウル": "G", "レイクイーストファイヤーズSP": "S", "ガンバベアーズjr": "G", "滋賀Jr.キッズ": "S", "BLUE SPIRITS Jr": "S", "TRICK SQUARE ジュニア": "G", "蒲生ファイターズジュニア": "S", "島デビチビターズ": "G", "DANSEI EAGLE": "G", "甲賀流忍者パパ&ママ": "S", "6ネンズダディ": "G", "ガンバベアーズパパ": "G", "わいわいソウルパパ": "G", "DEVILSWINGS": "G", "ママSUNS": "S", "わいわいソウルママ": "G", "Rush Mama": "S", "ママデビ": "G", "JO SEI EAGLE": "G", "松井軍団": "G", "6ネンズプリンセス": "G", "マ・トリックスと狼": "G", "三雲FIREプリンセス": "S", "ひだマーマータン": "G", "甲賀流忍者SASUKEママ": "S", "ガンバベアーズママ": "G", "島デビちびチビターズ": "G", "蒲生ファイターズリトル": "S", "ガンバレクマサンB": "G", "滋賀Jr.リトル": "S", "JOUSEI EAGLE りとる": "G", "BLUEリトル": "S", "蒲生ファイターズ": "S", "島デビルズ": "G", "BLUE SPIRITS": "S", "GOLDENWINGS": "G", "滋賀Jr.スポーツクラブ": "S", "TRICK SQUARE": "G", "三雲FIREアタッカーズ": "S", "ガンバベアーズ": "G", "S.H SUNS": "S", "SOUL MAX池田": "G", "レイクイーストファイヤーズ": "S", "JOUSEI EAGLE": "G", "甲賀流忍者SASUKE": "S", "6ネンズ98": "G"};
-var MS=[["A1", "09:20", "OA", "蒲生ファイターズ", "島デビルズ"], ["B1", "09:20", "OB", "三雲FIREアタッカーズ", "ガンバベアーズ"], ["A2", "09:28", "OA", "BLUE SPIRITS", "GOLDENWINGS"], ["B2", "09:28", "OB", "S.H SUNS", "SOUL MAX池田"], ["A3", "09:37", "OA", "滋賀Jr.スポーツクラブ", "TRICK SQUARE"], ["B3", "09:37", "OB", "レイクイーストファイヤーズ", "JOUSEI EAGLE"], ["A4", "09:45", "U15", "Feujon Jr.", "島ジェネシス"], ["B4", "09:45", "OB", "甲賀流忍者SASUKE", "6ネンズ98"], ["A5", "09:54", "J2", "甲賀流忍者NARUTO", "ひだ闘球Monsters"], ["B5", "09:54", "PF", "DANSEI EAGLE", "甲賀流忍者パパ&ママ"], ["A6", "10:02", "M2", "6ネンズプリンセス", "マ・トリックスと狼"], ["B6", "10:02", "LT", "島デビちびチビターズ", "蒲生ファイターズリトル"], ["A7", "10:11", "PF", "6ネンズダディ", "ガンバベアーズパパ"], ["B7", "10:11", "J2", "レイクイーストファイヤーズSP", "プラネット"], ["A8", "10:19", "PF", "わいわいソウルパパ", "DEVILSWINGS"], ["B8", "10:19", "J1", "S.H SUNS Jr", "ガンバレクマサン"], ["A9", "10:28", "J3", "滋賀Jr.キッズ", "わくわくソウル"], ["B9", "10:28", "J3", "BLUE SPIRITS Jr", "TRICK SQUARE ジュニア"], ["A10", "10:36", "J1", "三雲FIREジュニア", "6ネンズチビ"], ["B10", "10:36", "M1", "ママSUNS", "わいわいソウルママ"], ["A11", "10:45", "LT", "ガンバレクマサンB", "滋賀Jr.リトル"], ["B11", "10:45", "M1", "Rush Mama", "ママデビ"], ["A12", "10:53", "M2", "三雲FIREプリンセス", "ひだマーマータン"], ["B12", "10:53", "M1", "JO SEI EAGLE", "松井軍団"], ["A13", "11:02", "LT", "JOUSEI EAGLE りとる", "BLUEリトル"], ["B13", "11:02", "J2", "レイクイーストファイヤーズSP", "ガンバベアーズjr"], ["A14", "11:10", "D1G", "Rush Carina", "SUPERBUTTERFLY"], ["B14", "11:10", "U15", "ガンバNexus", "Rush"], ["A15", "11:19", "U15", "R-CONNECT", "甲賀流忍者火影"], ["B15", "11:19", "M2", "甲賀流忍者SASUKEママ", "ガンバベアーズママ"], ["A16", "11:27", "J3", "蒲生ファイターズジュニア", "島デビチビターズ"], ["B16", "11:27", "J1", "S.H SUNS Jr", "SOUL MAX池田Jr"], ["A17", "11:36", "J2", "ガンバベアーズjr", "ひだ闘球Monsters"], ["B17", "11:36", "J2", "甲賀流忍者NARUTO", "プラネット"], ["A18", "11:44", "PF", "ガンバベアーズパパ", "甲賀流忍者パパ&ママ"], ["B18", "11:44", "PF", "6ネンズダディ", "DANSEI EAGLE"], ["A19", "12:33", "LT", "ガンバレクマサンB", "蒲生ファイターズリトル"], ["B19", "12:33", "LT", "島デビちびチビターズ", "滋賀Jr.リトル"], ["A20", "12:41", "M2", "6ネンズプリンセス", "ひだマーマータン"], ["B20", "12:41", "U15", "Feujon Jr.", "ガンバNexus"], ["A21", "12:50", "J3", "滋賀Jr.キッズ", "TRICK SQUARE ジュニア"], ["B21", "12:50", "J3", "BLUE SPIRITS Jr", "わくわくソウル"], ["A22", "12:58", "OA", "滋賀Jr.スポーツクラブ", "GOLDENWINGS"], ["B22", "12:58", "J1", "6ネンズチビ", "ガンバレクマサン"], ["A23", "13:07", "OA", "BLUE SPIRITS", "島デビルズ"], ["B23", "13:07", "OB", "三雲FIREアタッカーズ", "SOUL MAX池田"], ["A24", "13:15", "OA", "蒲生ファイターズ", "TRICK SQUARE"], ["B24", "13:15", "OB", "甲賀流忍者SASUKE", "JOUSEI EAGLE"], ["A25", "13:24", "M2", "三雲FIREプリンセス", "マ・トリックスと狼"], ["B25", "13:24", "OB", "S.H SUNS", "ガンバベアーズ"], ["A26", "13:32", "U15", "島ジェネシス", "R-CONNECT"], ["B26", "13:32", "OB", "レイクイーストファイヤーズ", "6ネンズ98"], ["A27", "13:41", "M1", "Rush Mama", "わいわいソウルママ"], ["B27", "13:41", "M1", "ママSUNS", "ママデビ"], ["A28", "13:49", "PF", "DANSEI EAGLE", "DEVILSWINGS"], ["B28", "13:49", "J1", "三雲FIREジュニア", "SOUL MAX池田Jr"], ["A29", "13:58", "PF", "ガンバベアーズパパ", "わいわいソウルパパ"], ["A30", "14:06", "J2", "プラネット", "ガンバベアーズjr"], ["B30", "14:06", "LT", "ガンバレクマサンB", "BLUEリトル"], ["A31", "14:15", "LT", "JOUSEI EAGLE りとる", "滋賀Jr.リトル"], ["B31", "14:15", "U15", "Feujon Jr.", "Rush"], ["A32", "14:23", "M2", "甲賀流忍者SASUKEママ", "ひだマーマータン"], ["B32", "14:23", "M2", "6ネンズプリンセス", "ガンバベアーズママ"], ["A33", "14:32", "U15", "ガンバNexus", "甲賀流忍者火影"], ["B33", "14:32", "PF", "6ネンズダディ", "甲賀流忍者パパ&ママ"], ["A34", "14:40", "J3", "BLUE SPIRITS Jr", "島デビチビターズ"], ["B34", "14:40", "J3", "蒲生ファイターズジュニア", "わくわくソウル"], ["A35", "14:49", "J1", "S.H SUNS Jr", "6ネンズチビ"], ["B35", "14:49", "M1", "ママSUNS", "松井軍団"], ["A36", "14:57", "OA", "BLUE SPIRITS", "TRICK SQUARE"], ["B36", "14:57", "M1", "JO SEI EAGLE", "わいわいソウルママ"], ["A37", "15:06", "OA", "滋賀Jr.スポーツクラブ", "島デビルズ"], ["B37", "15:06", "OB", "レイクイーストファイヤーズ", "SOUL MAX池田"], ["A38", "15:14", "OA", "蒲生ファイターズ", "GOLDENWINGS"], ["B38", "15:14", "OB", "S.H SUNS", "JOUSEI EAGLE"], ["A39", "15:23", "J2", "レイクイーストファイヤーズSP", "ひだ闘球Monsters"], ["B39", "15:23", "OB", "甲賀流忍者SASUKE", "ガンバベアーズ"], ["A40", "15:31", "J2", "甲賀流忍者NARUTO", "ガンバベアーズjr"], ["B40", "15:31", "OB", "三雲FIREアタッカーズ", "6ネンズ98"], ["A41", "15:40", "LT", "島デビちびチビターズ", "BLUEリトル"], ["B41", "15:40", "LT", "JOUSEI EAGLE りとる", "蒲生ファイターズリトル"], ["A42", "15:48", "J1", "三雲FIREジュニア", "ガンバレクマサン"], ["B42", "15:48", "J3", "蒲生ファイターズジュニア", "TRICK SQUARE ジュニア"], ["A43", "15:57", "J3", "滋賀Jr.キッズ", "島デビチビターズ"], ["B43", "15:57", "PF", "ガンバベアーズパパ", "DEVILSWINGS"], ["A44", "16:05", "U15", "R-CONNECT", "Rush"], ["B44", "16:05", "PF", "DANSEI EAGLE", "わいわいソウルパパ"], ["A45", "16:14", "M2", "三雲FIREプリンセス", "ガンバベアーズママ"], ["B45", "16:14", "M2", "甲賀流忍者SASUKEママ", "マ・トリックスと狼"], ["A46", "16:22", "U15", "島ジェネシス", "甲賀流忍者火影"], ["B46", "16:22", "M1", "Rush Mama", "松井軍団"], ["A47", "16:31", "M1", "JO SEI EAGLE", "ママデビ"], ["B47", "16:31", "J1", "6ネンズチビ", "SOUL MAX池田Jr"], ["A48", "16:39", "PF", "DEVILSWINGS", "甲賀流忍者パパ&ママ"], ["B48", "16:39", "PF", "6ネンズダディ", "わいわいソウルパパ"], ["A49", "16:48", "PF", "ガンバベアーズパパ", "DANSEI EAGLE"], ["A50", "16:56", "PF", "6ネンズダディ", "DEVILSWINGS"], ["B49", "16:56", "PF", "わいわいソウルパパ", "甲賀流忍者パパ&ママ"]];
+var MS=[["A1", "09:20", "OA", "蒲生ファイターズ", "島デビルズ"], ["B1", "09:20", "OB", "三雲FIREアタッカーズ", "ガンバベアーズ"], ["A2", "09:28", "OA", "BLUE SPIRITS", "GOLDENWINGS"], ["B2", "09:28", "OB", "S.H SUNS", "SOUL MAX池田"], ["A3", "09:37", "OA", "滋賀Jr.スポーツクラブ", "TRICK SQUARE"], ["B3", "09:37", "OB", "レイクイーストファイヤーズ", "JOUSEI EAGLE"], ["A4", "09:45", "U15", "Feujon Jr.", "島ジェネシス"], ["B4", "09:45", "OB", "甲賀流忍者SASUKE", "6ネンズ98"], ["A5", "09:54", "J2", "甲賀流忍者NARUTO", "ひだ闘球Monsters"], ["B5", "09:54", "PF", "DANSEI EAGLE", "甲賀流忍者パパ&ママ"], ["A6", "10:02", "M2", "6ネンズプリンセス", "マ・トリックスと狼"], ["B6", "10:02", "LT", "島デビちびチビターズ", "蒲生ファイターズリトル"], ["A7", "10:11", "PF", "6ネンズダディ", "ガンバベアーズパパ"], ["B7", "10:11", "J2", "レイクイーストファイヤーズSP", "プラネット"], ["A8", "10:19", "PF", "わいわいソウルパパ", "DEVILSWINGS"], ["B8", "10:19", "J1", "S.H SUNS Jr", "ガンバレクマサン"], ["A9", "10:28", "J3", "滋賀Jr.キッズ", "わくわくソウル"], ["B9", "10:28", "J3", "BLUE SPIRITS Jr", "TRICK SQUARE ジュニア"], ["A10", "10:36", "J1", "三雲FIREジュニア", "6ネンズチビ"], ["B10", "10:36", "M1", "ママSUNS", "わいわいソウルママ"], ["A11", "10:45", "LT", "ガンバレクマサンB", "滋賀Jr.リトル"], ["B11", "10:45", "M1", "Rush Mama", "ママデビ"], ["A12", "10:53", "M2", "三雲FIREプリンセス", "ひだマーマータン"], ["B12", "10:53", "M1", "JO SEI EAGLE", "松井軍団"], ["A13", "11:02", "LT", "JOUSEI EAGLE りとる", "BLUEリトル"], ["B13", "11:02", "J2", "レイクイーストファイヤーズSP", "ガンバベアーズjr"], ["A14", "11:10", "J1", "S.H SUNS Jr", "SOUL MAX池田Jr"], ["B14", "11:10", "U15", "ガンバNexus", "Rush"], ["A15", "11:19", "J2", "甲賀流忍者NARUTO", "プラネット"], ["B15", "11:19", "M2", "甲賀流忍者SASUKEママ", "ガンバベアーズママ"], ["A16", "11:27", "D1G", "Rush Carina", "SUPERBUTTERFLY"], ["B16", "11:27", "U15", "R-CONNECT", "甲賀流忍者火影"], ["B17", "11:36", "PF", "ガンバベアーズパパ", "甲賀流忍者パパ&ママ"], ["B18", "11:44", "PF", "6ネンズダディ", "DANSEI EAGLE"], ["A19", "12:33", "LT", "ガンバレクマサンB", "蒲生ファイターズリトル"], ["B19", "12:33", "LT", "島デビちびチビターズ", "滋賀Jr.リトル"], ["A20", "12:41", "M2", "6ネンズプリンセス", "ひだマーマータン"], ["B20", "12:41", "U15", "Feujon Jr.", "ガンバNexus"], ["A21", "12:50", "J3", "滋賀Jr.キッズ", "TRICK SQUARE ジュニア"], ["B21", "12:50", "J3", "BLUE SPIRITS Jr", "わくわくソウル"], ["A22", "12:58", "OA", "滋賀Jr.スポーツクラブ", "GOLDENWINGS"], ["B22", "12:58", "J1", "6ネンズチビ", "ガンバレクマサン"], ["A23", "13:07", "OA", "BLUE SPIRITS", "島デビルズ"], ["B23", "13:07", "OB", "三雲FIREアタッカーズ", "SOUL MAX池田"], ["A24", "13:15", "OA", "蒲生ファイターズ", "TRICK SQUARE"], ["B24", "13:15", "OB", "甲賀流忍者SASUKE", "JOUSEI EAGLE"], ["A25", "13:24", "M2", "三雲FIREプリンセス", "マ・トリックスと狼"], ["B25", "13:24", "OB", "S.H SUNS", "ガンバベアーズ"], ["A26", "13:32", "U15", "島ジェネシス", "R-CONNECT"], ["B26", "13:32", "OB", "レイクイーストファイヤーズ", "6ネンズ98"], ["A27", "13:41", "M1", "Rush Mama", "わいわいソウルママ"], ["B27", "13:41", "M1", "ママSUNS", "ママデビ"], ["A28", "13:49", "PF", "DANSEI EAGLE", "DEVILSWINGS"], ["B28", "13:49", "J1", "三雲FIREジュニア", "SOUL MAX池田Jr"], ["A29", "13:58", "PF", "ガンバベアーズパパ", "わいわいソウルパパ"], ["B29", "13:58", "J3", "蒲生ファイターズジュニア", "島デビチビターズ"], ["A30", "14:06", "J2", "プラネット", "ガンバベアーズjr"], ["B30", "14:06", "LT", "ガンバレクマサンB", "BLUEリトル"], ["A31", "14:15", "LT", "JOUSEI EAGLE りとる", "滋賀Jr.リトル"], ["B31", "14:15", "U15", "Feujon Jr.", "Rush"], ["A32", "14:23", "M2", "甲賀流忍者SASUKEママ", "ひだマーマータン"], ["B32", "14:23", "M2", "6ネンズプリンセス", "ガンバベアーズママ"], ["A33", "14:32", "U15", "ガンバNexus", "甲賀流忍者火影"], ["B33", "14:32", "PF", "6ネンズダディ", "甲賀流忍者パパ&ママ"], ["A34", "14:40", "J3", "BLUE SPIRITS Jr", "島デビチビターズ"], ["B34", "14:40", "J3", "蒲生ファイターズジュニア", "わくわくソウル"], ["A35", "14:49", "J1", "S.H SUNS Jr", "6ネンズチビ"], ["B35", "14:49", "M1", "ママSUNS", "松井軍団"], ["A36", "14:57", "OA", "BLUE SPIRITS", "TRICK SQUARE"], ["B36", "14:57", "M1", "JO SEI EAGLE", "わいわいソウルママ"], ["A37", "15:06", "OA", "滋賀Jr.スポーツクラブ", "島デビルズ"], ["B37", "15:06", "OB", "レイクイーストファイヤーズ", "SOUL MAX池田"], ["A38", "15:14", "OA", "蒲生ファイターズ", "GOLDENWINGS"], ["B38", "15:14", "OB", "S.H SUNS", "JOUSEI EAGLE"], ["A39", "15:23", "J2", "レイクイーストファイヤーズSP", "ひだ闘球Monsters"], ["B39", "15:23", "OB", "甲賀流忍者SASUKE", "ガンバベアーズ"], ["A40", "15:31", "J2", "甲賀流忍者NARUTO", "ガンバベアーズjr"], ["B40", "15:31", "OB", "三雲FIREアタッカーズ", "6ネンズ98"], ["A41", "15:40", "LT", "島デビちびチビターズ", "BLUEリトル"], ["B41", "15:40", "LT", "JOUSEI EAGLE りとる", "蒲生ファイターズリトル"], ["A42", "15:48", "J1", "三雲FIREジュニア", "ガンバレクマサン"], ["B42", "15:48", "J3", "蒲生ファイターズジュニア", "TRICK SQUARE ジュニア"], ["A43", "15:57", "J3", "滋賀Jr.キッズ", "島デビチビターズ"], ["B43", "15:57", "PF", "ガンバベアーズパパ", "DEVILSWINGS"], ["A44", "16:05", "U15", "R-CONNECT", "Rush"], ["B44", "16:05", "PF", "DANSEI EAGLE", "わいわいソウルパパ"], ["A45", "16:14", "M2", "三雲FIREプリンセス", "ガンバベアーズママ"], ["B45", "16:14", "M2", "甲賀流忍者SASUKEママ", "マ・トリックスと狼"], ["A46", "16:22", "U15", "島ジェネシス", "甲賀流忍者火影"], ["B46", "16:22", "M1", "Rush Mama", "松井軍団"], ["A47", "16:31", "M1", "JO SEI EAGLE", "ママデビ"], ["B47", "16:31", "J1", "6ネンズチビ", "SOUL MAX池田Jr"], ["A48", "16:39", "PF", "DEVILSWINGS", "甲賀流忍者パパ&ママ"], ["B48", "16:39", "PF", "6ネンズダディ", "わいわいソウルパパ"], ["A49", "16:48", "PF", "ガンバベアーズパパ", "DANSEI EAGLE"], ["B49", "16:48", "J2", "ガンバベアーズjr", "ひだ闘球Monsters"], ["A50", "16:56", "PF", "6ネンズダディ", "DEVILSWINGS"], ["B50", "16:56", "PF", "わいわいソウルパパ", "甲賀流忍者パパ&ママ"]];
 
 // リーグ
 var LG={
@@ -19,7 +19,12 @@ var CAT=[['OF','オフィシャル',['OA','OB']],['U15','U-15',['U15']],['JR','�
 var CATNM={};CAT.forEach(function(c){CATNM[c[0]]=c[1]});
 var SIDE={G:{nm:'東軍',pf:'岐阜'},S:{nm:'西軍',pf:'滋賀'}};
 var PM=MS.map(function(r){return {key:r[0],court:r[0][0],no:+r[0].slice(1),time:r[1],lg:r[2],cat:LG[r[2]].cat,a:r[3],b:r[4],same:PREF[r[3]]===PREF[r[4]]}});
+PM.forEach(function(m){if(m.lg==='D1G')m.sets=true});
 var BYK={};PM.forEach(function(m){BYK[m.key]=m});
+// D1Gは3セットマッチ（2セット先取）。第1セットの枠から3枠ぶん（第2・第3セット）同じコートを使う
+var CONT={};(function(){var tl=[];PM.forEach(function(x){if(tl.indexOf(x.time)<0)tl.push(x.time)});tl.sort();PM.forEach(function(m){if(!m.sets)return;var ti=tl.indexOf(m.time);if(tl[ti+1])CONT[m.court+'|'+tl[ti+1]]={m:m,set:2};if(tl[ti+2])CONT[m.court+'|'+tl[ti+2]]={m:m,set:3}})})();
+// 入力用の行（D1Gはセットごとに3行）
+var EROWS=[],EK={};PM.forEach(function(m){if(!m.sets){EROWS.push(m);EK[m.key]=m;return}[1,2,3].forEach(function(i){var x={};for(var q in m)x[q]=m[q];x.key=m.key+'s'+i;x.set=i;x.parent=m;EROWS.push(x);EK[x.key]=x})});
 var TIMES=[];PM.forEach(function(m){if(TIMES.indexOf(m.time)<0)TIMES.push(m.time)});
 var LUNCH_AFTER='11:44';
 
@@ -33,7 +38,12 @@ if(!CATNM[lview])lview='OF';
 function isAdmin(){return !!cred}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function sc(k){var v=state.scores[k];return v&&typeof v.a==='number'&&typeof v.b==='number'?v:null}
-function winA(v){if(!v)return null;return v.a>v.b?true:v.b>v.a?false:null}
+function winA(v){if(!v)return null;return v.a>v.b?true:v.b>v.a?false:(v.w==='a'?true:v.w==='b'?false:null)}
+function setRes(m){var sets=[1,2,3].map(function(i){return sc(m.key+'s'+i)}),wa=0,wb=0,t='';
+  sets.forEach(function(v){if(!v)return;var w=winA(v);if(w===true)wa++;else if(w===false)wb++;if((v.t||'')>t)t=v.t||''});
+  if(!sets[0])return null;return {a:wa,b:wb,sets:sets,done:wa>=2||wb>=2,t:t}}
+function res(m){if(!m.sets)return sc(m.key);var f=setRes(m);return f&&f.done?{a:f.a,b:f.b,t:f.t}:null}
+function set3Need(m){var s1=sc(m.key+'s1'),s2=sc(m.key+'s2');return !!(s1&&s2&&winA(s1)!==null&&winA(s2)!==null&&winA(s1)!==winA(s2))}
 function chip(n){var p=PREF[n];return p?'<i class="sd '+p+'" title="'+SIDE[p].nm+'（'+SIDE[p].pf+'）">'+(p==='G'?'東':'西')+'</i>':''}
 
 /* ---------- 計算 ---------- */
@@ -42,7 +52,7 @@ function compute(){
   CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0}});
   Object.keys(LT).forEach(function(l){cnt[l]=0;fin[l]=0;LT[l].forEach(function(n){st[l+'|'+n]={n:n,l:l,p:0,w:0,l2:0,d:0,pts:0,inn:0,opp:0}})});
   PM.forEach(function(m){cnt[m.lg]++;var wc=war.cat[m.cat];if(!m.same){war.total++;wc.total++}
-    var v=sc(m.key);if(!v)return;fin[m.lg]++;
+    var v=res(m);if(!v)return;fin[m.lg]++;
     var a=st[m.lg+'|'+m.a],b=st[m.lg+'|'+m.b];a.p++;b.p++;a.inn+=v.a;a.opp+=v.b;b.inn+=v.b;b.opp+=v.a;
     if(v.a>v.b){a.w++;b.l2++}else if(v.b>v.a){b.w++;a.l2++}else{a.d++;b.d++}
     h2h[m.lg+'|'+m.a+'|'+m.b]=[v.a,v.b];h2h[m.lg+'|'+m.b+'|'+m.a]=[v.b,v.a];
@@ -57,7 +67,7 @@ function compute(){
     arr.sort(function(x,y){return cmp(x,y)||((+state.adj[l+'|'+y.n]||0)-(+state.adj[l+'|'+x.n]||0))||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
     arr.forEach(function(r,i){r.rank=i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)})});
     done[l]=cnt[l]>0&&fin[l]===cnt[l];lg[l]=arr});
-  var played=0;PM.forEach(function(m){if(sc(m.key))played++});
+  var played=0;PM.forEach(function(m){if(res(m))played++});
   return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin};
 }
 
@@ -101,7 +111,7 @@ function leaders(C){
     return '<div class="ld-r'+(C.done[l]?' fix':'')+'"><span class="ld-l">'+LG[l].nm+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(C.done[l]?'<em>優勝</em>':on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')}).join('')+'</div></div>';
 }
 function recent(){
-  var a=PM.filter(function(m){return sc(m.key)}).sort(function(x,y){var tx=state.scores[x.key].t||'',ty=state.scores[y.key].t||'';return tx<ty?1:tx>ty?-1:0}).slice(0,6);
+  var a=PM.filter(function(m){return res(m)}).sort(function(x,y){var tx=res(x).t||'',ty=res(y).t||'';return tx<ty?1:tx>ty?-1:0}).slice(0,6);
   if(!a.length)return '';
   return '<div class="card"><h2>最新の結果</h2><div class="mlist">'+a.map(function(m){return matchHTML(m,false,true)}).join('')+'</div><button type="button" class="btn ghost" data-tab="sched">すべての試合を見る →</button></div>';
 }
@@ -112,11 +122,15 @@ function viewTop(C){return hero(C)+catWar(C)+recent()+leaders(C)+
 function rowHTML(name,s,w){return '<div class="row'+(w?' w':'')+(filter&&name===filter?' hl':'')+'"><span class="tn">'+chip(name)+esc(name)+'</span><span class="sc">'+(s==null?'–':s)+'</span></div>'}
 function matchHTML(m,now,showTime){
   if(!m)return '<div class="match empty"></div>';
-  var v=sc(m.key),aw=winA(v),inv=(filter&&!(m.a===filter||m.b===filter))||(dview&&m.cat!==dview);
-  return '<div class="match c'+m.court+(inv?' dim':'')+(now?' now':'')+'"><div class="tags"><span class="no">'+m.key+'</span><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span>'+(showTime?'<span class="tm">'+m.time+'</span>':'')+(m.same?'<span class="same">同県</span>':'')+(now?'<span class="pill">次の試合</span>':'')+'</div>'+
-   rowHTML(m.a,v?v.a:null,aw===true)+rowHTML(m.b,v?v.b:null,aw===false)+(v&&v.a===v.b?'<div class="ref">引き分け</div>':'')+'</div>';
+  var f=m.sets?setRes(m):null,v=m.sets?(f?{a:f.a,b:f.b}:null):sc(m.key),aw=m.sets&&!(f&&f.done)?null:winA(v),inv=(filter&&!(m.a===filter||m.b===filter))||(dview&&m.cat!==dview);
+  return '<div class="match c'+m.court+(inv?' dim':'')+(now?' now':'')+'"><div class="tags"><span class="no">'+m.key+'</span><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span>'+(showTime?'<span class="tt">'+m.time+'</span>':'')+(m.same?'<span class="same">同県</span>':'')+(now?'<span class="pill">次の試合</span>':'')+'</div>'+
+   rowHTML(m.a,v?v.a:null,aw===true)+rowHTML(m.b,v?v.b:null,aw===false)+(!m.sets&&v&&v.a===v.b?'<div class="ref">引き分け</div>':'')+(m.sets?setLine(m,f):'')+'</div>';
 }
-function nextKeys(){var n={};['A','B'].forEach(function(c){for(var i=0;i<PM.length;i++){var m=PM[i];if(m.court===c&&!sc(m.key)){n[m.key]=1;break}}});return n}
+function setLine(m,f){var h='<div class="setl"><em>3セットマッチ（2セット先取）'+(f&&!f.done?'・試合中':'')+'</em>';
+  if(f)f.sets.forEach(function(x,i){if(!x)return;var w=winA(x);h+='<span>第'+(i+1)+'S '+x.a+'-'+x.b+(x.a===x.b&&x.w?'<i>V</i>':'')+'</span>'});return h+'</div>'}
+function contHTML(c){var m=c.m,need=c.set===2||set3Need(m)||!!sc(m.key+'s3'),f=setRes(m),done2=f&&f.done&&!sc(m.key+'s3')&&c.set===3;
+  return '<div class="match cont c'+m.court+((dview&&m.cat!==dview)||(filter&&m.a!==filter&&m.b!==filter)?' dim':'')+(done2?' off':'')+'"><div class="tags"><span class="dv '+m.cat+'">D1G</span><span class="tt">'+m.key+' の続き</span></div><div class="cont-b">第'+c.set+'セット'+(c.set===3?'<small>'+(done2?'2セット連取で決着・なし':'1-1になったときだけ')+'</small>':'')+'</div></div>'}
+function nextKeys(){var n={};['A','B'].forEach(function(c){for(var i=0;i<PM.length;i++){var m=PM[i];if(m.court===c&&!res(m)){n[m.key]=1;break}}});return n}
 function viewSched(C){
   var nx=nextKeys();
   var h='<div class="hd"><h2>試合進行表</h2><p class="note">'+C.played+' / '+PM.length+' 試合終了。1試合8.5分、2コートで進行します（時刻は目安です）。数字は試合終了時の内野人数です。<i class="sd G">東</i>＝東軍（岐阜）、<i class="sd S">西</i>＝西軍（滋賀）。</p>'+
@@ -126,7 +140,8 @@ function viewSched(C){
   var any=false;
   TIMES.forEach(function(t){
     var A=PM.filter(function(m){return m.time===t&&m.court==='A'})[0]||null,B=PM.filter(function(m){return m.time===t&&m.court==='B'})[0]||null;
-    if(show([A,B])){any=true;h+='<section class="slot"><div class="slot-h"><span class="time">'+t+'</span></div><div class="courts">'+matchHTML(A,A&&nx[A.key])+matchHTML(B,B&&nx[B.key])+'</div></section>'}
+    var cA=!A&&CONT['A|'+t],cB=!B&&CONT['B|'+t];
+    if(show([A,B,cA&&cA.m,cB&&cB.m])){any=true;h+='<section class="slot"><div class="slot-h"><span class="time">'+t+'</span></div><div class="courts">'+(cA?contHTML(cA):matchHTML(A,A&&nx[A.key]))+(cB?contHTML(cB):matchHTML(B,B&&nx[B.key]))+'</div></section>'}
     if(t===LUNCH_AFTER&&!filter&&!dview)h+='<div class="break"><div>🍙 昼休憩 11:53〜12:33（40分）<small>幼児の部（6ネンズひよこ・JOUSEI KIDS）はお昼に行います</small></div></div>';
   });
   if(!any)h+='<p class="note" style="text-align:center;padding:24px 0">該当する試合がありません。</p>';
@@ -145,7 +160,7 @@ function leagueCard(C,l){
    ts.map(function(a,i){return '<tr><td class="name"><span class="nn">'+NUMS[i]+'</span>'+esc(a)+'</td>'+ts.map(function(b,j){if(i===j)return '<td class="diag"></td>';
      var mm=PM.filter(function(m){return m.lg===l&&((m.a===a&&m.b===b)||(m.a===b&&m.b===a))})[0];if(!mm)return '<td class="nog"></td>';
      var v=C.h2h[l+'|'+a+'|'+b];return v?'<td><span class="'+(v[0]>v[1]?'o':v[0]<v[1]?'x':'d')+'">'+(v[0]>v[1]?'〇':v[0]<v[1]?'×':'△')+'</span><small>'+v[0]+'-'+v[1]+'</small></td>':'<td><small class="mk">'+mm.key+'</small></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+
-   '<p class="note sm">表の空欄は対戦なし（同県同士の対戦は原則組んでいません）。数字の欄は試合番号です。</p></div>';
+   (l==='D1G'?'<p class="note sm">D1Gは3セットマッチ（2セット先取）。表の数字は取ったセット数です。</p>':'')+'<p class="note sm">表の空欄は対戦なし（同県同士の対戦は原則組んでいません）。数字の欄は試合番号です。</p></div>';
   return h;
 }
 function viewLeague(C){
@@ -166,14 +181,14 @@ function viewInfo(){
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>後援</dt><dd>岐阜新聞・岐阜放送</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加料</dt><dd>決まり次第お知らせします</dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
    '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
-  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','D1G（小学生女子）は3セットマッチ。2セット連取で終了し、1-1のときだけ第3セットを行います（午前の最後、Aコート）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
   '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
     return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].sh+' '+LT[l].length}).join('／')+'</small>':'')+'</span></div>'}).join('')+
    '<div class="dvt-r"><span class="dv YJ">幼児</span><span>2チーム<small>お昼に実施（対戦表には含みません）</small></span></div></div></div>'+
   '<div class="card"><h2>注意事項</h2>'+ul(['必ず責任者（成人）の引率のもとで行動してください。','競技中のけがは、主催者で応急処置までを行います。','会場でのボール練習はできません。','応援でのメガホン・ペットボトルの使用は禁止です。','ゴミは各自でお持ち帰りください。'])+'</div>'+
   '<div class="card"><h2>参加チーム（'+(nT+2)+'チーム）</h2><select id="team-filter2" class="sel" aria-label="チームの試合を探す">'+teamOpts('チームを選ぶと試合が見られます')+'</select>'+
    CAT.map(function(c){return '<h3 class="tb-h">'+c[1]+'</h3>'+c[2].map(function(l){return (c[2].length>1?'<p class="tb-s">'+LG[l].nm+'</p>':'')+'<div class="teams">'+LT[l].map(function(n){return '<span class="tm'+(filter===n?' hl':'')+'">'+chip(n)+esc(n)+'</span>'}).join('')+'</div>'}).join('')}).join('')+
-   '<h3 class="tb-h">幼児</h3><div class="teams"><span class="tm"><i class="sd G">東</i>6ネンズひよこ</span><span class="tm"><i class="sd G">東</i>JOUSEI KIDS</span></div>'+
+   '<h3 class="tb-h">幼児</h3><div class="teams"><span class="tt"><i class="sd G">東</i>6ネンズひよこ</span><span class="tt"><i class="sd G">東</i>JOUSEI KIDS</span></div>'+
    (filter?teamGames():'')+'</div>';
 }
 function teamGames(){var a=PM.filter(function(m){return m.a===filter||m.b===filter});if(!a.length)return '';
@@ -184,25 +199,26 @@ function viewLogin(){
   return '<div class="card"><h2>管理者ログイン</h2><p class="note">本部で結果を入力する方だけが使います。</p><form id="login"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>';
 }
 var MOBILE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches), drafts={}, MAXN=20;
-function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v?String(v[s]):''}
-function rowState(m){var d=drafts[m.key],v=sc(m.key);if(d&&(d.a!==undefined||d.b!==undefined)){var a=cellVal(m,'a'),b=cellVal(m,'b');if(!v||String(v.a)!==a||String(v.b)!==b)return 'dirty'}return v?'saved':'empty'}
+function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v&&v[s]!=null?String(v[s]):''}
+function rowState(m){var d=drafts[m.key],v=sc(m.key);if(d&&(d.a!==undefined||d.b!==undefined||d.w!==undefined)){var a=cellVal(m,'a'),b=cellVal(m,'b');if(!v||String(v.a)!==a||String(v.b)!==b||(a===b&&cellVal(m,'w')!==String(v.w||'')))return 'dirty'}return v?'saved':'empty'}
+function rowOff(m){return m.set===3&&!set3Need(m.parent)&&!sc(m.key)}
 function viewEntry(C){
   var n=C.played;
-  var list=PM.filter(function(m){return efil==='todo'?!sc(m.key):efil==='am'?m.time<'12:30':efil==='pm'?m.time>'12:30':true});
+  var list=EROWS.filter(function(m){return efil==='todo'?!sc(m.key)&&!rowOff(m)&&!(m.parent&&res(m.parent)):efil==='am'?m.time<'12:30':efil==='pm'?m.time>'12:30':true});
   var h='<div class="card"><h2>結果の入力</h2><div class="progress" aria-label="入力済み '+n+' / '+PM.length+'"><b style="width:'+(n/PM.length*100).toFixed(1)+'%"></b></div>'+
-   '<p class="note">入力済み '+n+' / '+PM.length+' 試合。数字は試合終了時の内野人数です。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存し、次の試合に進みます（2〜9と0は自動で右の欄へ移ります。10以上は「1」に続けてもう1桁）。↑↓キーで試合を移動できます。')+'</p>'+
+   '<p class="note">入力済み '+n+' / '+PM.length+' 試合。数字は試合終了時の内野人数です。D1Gは3セットマッチで、セットごとに入力します（第3セットは1-1のときだけ入力できます。同点のセットは「V勝ち」でVポイントの勝者を選びます）。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存し、次の試合に進みます（2〜9と0は自動で右の欄へ移ります。10以上は「1」に続けてもう1桁）。↑↓キーで試合を移動できます。')+'</p>'+
    seg('efil',efil,[['all','すべて'],['am','午前'],['pm','午後'],['todo','未入力だけ']])+'</div>';
   function tbl(sub){
     var h='<div class="etbl-wrap"><table class="etbl"><colgroup><col class="cno"><col><col class="cin"><col class="cdash"><col class="cin"><col><col class="cop"></colgroup><thead><tr><th class="c-no">試合</th><th class="c-tm r">チーム（左）</th><th class="c-in" colspan="3">内野人数</th><th class="c-tm">チーム（右）</th><th class="c-op"></th></tr></thead><tbody>';
     var lastT='';
-    sub.forEach(function(m){var st=rowState(m),k=m.key;
+    sub.forEach(function(m){var st=rowState(m),k=m.key,off=rowOff(m),dis=off?' disabled':'',tie=m.set&&cellVal(m,'a')!==''&&cellVal(m,'a')===cellVal(m,'b'),wv=cellVal(m,'w');
       if(lastT<=LUNCH_AFTER&&m.time>LUNCH_AFTER&&lastT)h+='<tr class="sec"><td colspan="7">昼休憩</td></tr>';lastT=m.time;
-      h+='<tr class="er '+st+' c'+m.court+'" data-row="'+k+'"><td class="c-no"><b>'+k+'</b><small>'+m.time+'</small><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span></td>'+
-       '<td class="c-tm r">'+esc(m.a)+'</td>'+
-       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-a" data-k="'+k+'" data-s="a" value="'+cellVal(m,'a')+'" aria-label="'+esc(m.a)+'の内野人数"></td><td class="c-dash">−</td>'+
-       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-b" data-k="'+k+'" data-s="b" value="'+cellVal(m,'b')+'" aria-label="'+esc(m.b)+'の内野人数"></td>'+
-       '<td class="c-tm">'+esc(m.b)+'</td>'+
-       '<td class="c-op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1">'+(st==='saved'?'保存済み':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1" aria-label="この試合の結果を消す">消す</button>':'')+'</td></tr>'});
+      h+='<tr class="er '+st+' c'+m.court+'" data-row="'+k+'"><td class="c-no"><b>'+(m.set?m.parent.key:k)+'</b><small>'+(m.set?'第'+m.set+'セット':m.time)+'</small><span class="dv '+m.cat+'">'+esc(LG[m.lg].sh)+'</span></td>'+
+       '<td class="c-tm r">'+esc(m.a)+(m.set?'<span class="vw'+(tie?' on':'')+'"><button type="button" class="mini'+(wv==='a'?' sel':'')+'" data-vw="'+k+'" data-v="a"'+(tie?'':' disabled')+'>V勝ち</button></span>':'')+'</td>'+
+       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-a" data-k="'+k+'" data-s="a" value="'+cellVal(m,'a')+'"'+dis+' aria-label="'+esc(m.a)+'の内野人数"></td><td class="c-dash">−</td>'+
+       '<td class="c-in"><input class="num" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-b" data-k="'+k+'" data-s="b" value="'+cellVal(m,'b')+'"'+dis+' aria-label="'+esc(m.b)+'の内野人数"></td>'+
+       '<td class="c-tm">'+esc(m.b)+(m.set?'<span class="vw'+(tie?' on':'')+'"><button type="button" class="mini'+(wv==='b'?' sel':'')+'" data-vw="'+k+'" data-v="b"'+(tie?'':' disabled')+'>V勝ち</button></span>':'')+(off?'<small class="offn">1-1のときだけ入力</small>':'')+'</td>'+
+       '<td class="c-op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+dis+'>'+(st==='saved'?'保存済み':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1" aria-label="この試合の結果を消す">消す</button>':'')+'</td></tr>'});
     return h+'</tbody></table></div>'}
   if(MOBILE)h+=tbl(list);
   else h+='<div class="e2col">'+['A','B'].map(function(c){return '<section class="e2c c'+c+'"><h3 class="e2h">'+c+'コート</h3>'+tbl(list.filter(function(m){return m.court===c}))+'</section>'}).join('')+'</div>';
@@ -212,11 +228,12 @@ function erows(k){var cur=document.querySelector('tr.er[data-row="'+k+'"]'),tb=c
 function focusNext(k){var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
   for(var j=i+1;j<rows.length;j++){var inp=rows[j].querySelector('input.num');if(inp){inp.focus();inp.select();var r=inp.getBoundingClientRect();if(r.top<120||r.bottom>window.innerHeight-120)inp.scrollIntoView({block:'center'});return}}}
 function saveRow(k,goNext){
-  if(busy)return;var m=BYK[k];if(!m)return;
+  if(busy)return;var m=EK[k];if(!m||rowOff(m))return;
   var as=cellVal(m,'a'),bs=cellVal(m,'b');
   if(!/^\d{1,2}$/.test(as)||!/^\d{1,2}$/.test(bs)){toast('数字を2つとも入れてください');return}
   var a=+as,b=+bs;if(a>MAXN||b>MAXN){toast('0〜'+MAXN+'の数字を入れてください');return}
-  once(rpc(P+'_save_result',{p_key:k,p_a:a,p_b:b,p_w:null}).then(function(r){if(r.error)throw r.error;state.scores[k]={a:a,b:b,t:new Date().toISOString()};delete drafts[k];render();
+  var w=null;if(m.set&&a===b){w=cellVal(m,'w');if(w!=='a'&&w!=='b'){toast('同点です。Vポイントで勝ったチームの「V勝ち」を押してください');markRow(k);return}}
+  once(rpc(P+'_save_result',{p_key:k,p_a:a,p_b:b,p_w:w}).then(function(r){if(r.error)throw r.error;state.scores[k]={a:a,b:b,w:w,t:new Date().toISOString()};delete drafts[k];render();
     toast('保存しました：'+m.a+' '+a+' - '+b+' '+m.b);if(goNext)focusNext(k)}).catch(werr));
 }
 
@@ -266,7 +283,7 @@ function render(){
 function stamp(){var d=new Date();lastSync=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
 function loadAll(){if(!sb)return Promise.resolve(false);
   return Promise.all([sb.from(P+'_results').select('key,a,b,w,updated_at'),rpc(P+'_data',{})]).then(function(r){
-    if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]={a:x.a,b:x.b,t:x.updated_at}});state.scores=s;
+    if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]={a:x.a,b:x.b,w:x.w||null,t:x.updated_at}});state.scores=s;
     var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};
     loaded=true;loadError='';stamp();if(tab!=='login')render();return true;
   }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所でページを開き直してください。';render();return false});
@@ -287,8 +304,9 @@ document.addEventListener('click',function(e){
   if(e.target.closest('[data-shclose]')||e.target.classList.contains('sh-layer')){closeShare();return}
   if(e.target.closest('[data-copy]')){copyUrl();return}
   if(!isAdmin()||busy)return;
+  t=e.target.closest('[data-vw]');if(t){var vk=t.getAttribute('data-vw');drafts[vk]=drafts[vk]||{};drafts[vk].w=t.getAttribute('data-v');render();return}
   t=e.target.closest('[data-save]');if(t){saveRow(t.getAttribute('data-save'),true);return}
-  t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=BYK[dk];if(!window.confirm(dk+' '+dm.a+' × '+dm.b+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
+  t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=EK[dk];if(!window.confirm((dm.set?dm.parent.key+' 第'+dm.set+'セット':dk)+' '+dm.a+' × '+dm.b+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
   t=e.target.closest('[data-adj]');if(t){var code=t.getAttribute('data-adj'),adj={};for(var q in state.adj)adj[q]=state.adj[q];var dd=+t.getAttribute('data-d');if(dd)adj[code]=(+adj[code]||0)+dd;else delete adj[code];
     once(rpc(P+'_save_adj',{p_adj:adj}).then(function(r){if(r.error)throw r.error;state.adj=adj;render();toast('順位を調整しました')}).catch(werr));return}
 });
@@ -296,16 +314,17 @@ document.addEventListener('change',function(e){
   if(e.target.id==='team-filter'||e.target.id==='team-filter2'){filter=e.target.value;ls('sg-filter',filter);render();return}
   if(e.target.id==='div-filter'){dview=e.target.value;ls('sg-div',dview);render();return}
 });
-function markRow(k){var tr=document.querySelector('tr[data-row="'+k+'"]');var m=BYK[k];if(!tr||!m)return;var st=rowState(m);tr.classList.remove('saved','dirty','empty');tr.classList.add(st);var b=tr.querySelector('.sv');if(b)b.textContent=st==='saved'?'保存済み':'保存'}
+function markRow(k){var tr=document.querySelector('tr[data-row="'+k+'"]');var m=EK[k];if(!tr||!m)return;var st=rowState(m);tr.classList.remove('saved','dirty','empty');tr.classList.add(st);var b=tr.querySelector('.sv');if(b)b.textContent=st==='saved'?'保存済み':'保存';
+  if(m.set){var tie=cellVal(m,'a')!==''&&cellVal(m,'a')===cellVal(m,'b');[].forEach.call(tr.querySelectorAll('[data-vw]'),function(x){x.disabled=!tie;x.parentNode.classList.toggle('on',tie)})}}
 document.addEventListener('input',function(e){var t=e.target;if(!t.classList||!t.classList.contains('num'))return;var v=t.value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/\D/g,'').slice(0,2);if(v!==t.value)t.value=v;var k=t.getAttribute('data-k'),sd=t.getAttribute('data-s');drafts[k]=drafts[k]||{};drafts[k][sd]=v;markRow(k);
   var full=v!==''&&(v.length===2||v==='0'||(+v)*10>MAXN);if(!full)return;
   if(sd==='a'){var nb=document.getElementById('in-'+k+'-b');if(nb){nb.focus();nb.select()}return}
-  if(MOBILE){if(cellVal(BYK[k],'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}focusNext(k);saveRow(k,false)}});
+  if(MOBILE){var m1=EK[k];if(m1.set&&cellVal(m1,'a')===cellVal(m1,'b')){render();toast('同点です。「V勝ち」を押してから保存してください');return}if(cellVal(m1,'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}focusNext(k);saveRow(k,false)}});
 document.addEventListener('keydown',function(e){var t=e.target;if(e.isComposing||!t.getAttribute||!t.getAttribute('data-k'))return;var k=t.getAttribute('data-k'),sd=t.getAttribute('data-s');
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();moveRow(k,sd,e.key==='ArrowDown'?1:-1);return}
   if(e.key!=='Enter')return;e.preventDefault();
   if(sd==='a'){var nb=document.getElementById('in-'+k+'-b');if(nb){nb.focus();nb.select()}return}
-  var m=BYK[k];if(cellVal(m,'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}if(cellVal(m,'b')==='')return;
+  var m=EK[k];if(cellVal(m,'a')===''){var na=document.getElementById('in-'+k+'-a');if(na)na.focus();return}if(cellVal(m,'b')==='')return;
   saveRow(k,true)});
 function moveRow(k,sd,d){var rows=erows(k),i=-1;rows.forEach(function(r,j){if(r.getAttribute('data-row')===k)i=j});
   for(var j=i+d;j>=0&&j<rows.length;j+=d){var inp=rows[j].querySelector('input.num[data-s="'+sd+'"]');if(inp){inp.focus();inp.select();inp.scrollIntoView({block:'nearest'});return}}}
