@@ -18,22 +18,32 @@ window.PK_CONFIG = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20261129d">
+<link rel="stylesheet" href="style.css?v=20261129e">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
+  <div class="in-bg"></div>
   <div class="in-side w"><span>西軍</span><small>滋賀</small></div>
   <div class="in-side e"><span>東軍</span><small>岐阜</small></div>
+  <div class="in-beat b1">西軍</div><div class="in-beat b2">東軍</div><div class="in-beat b3">決戦</div>
+  <div class="in-brush"><span>関ケ原</span></div>
   <div class="in-clash"></div>
   <div class="in-ring"></div>
   <div class="in-pic"><img src="img/cover-s.webp" alt="" width="600" height="848"></div>
+  <div class="in-half a"></div><div class="in-half b"></div><div class="in-cut"></div>
+  <div class="in-ball"></div>
   <div class="in-sparks"></div>
   <div class="in-copy"><b>天下分け目の一球。</b><small>2026.12.6 SUN ｜ 池田町総合体育館</small></div>
   <button type="button" class="in-skip">SKIP ▸</button>
 </div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;
-var R=Math.random,h='',i;
+var R=Math.random,h='',i,v,last=null,q=/[?&]intro=([1-5])/.exec(location.search);
+try{last=localStorage.getItem('sg-intro')}catch(e){}
+if(q)v=+q[1];else{do{v=1+Math.floor(R()*5)}while(String(v)===last)}
+try{localStorage.setItem('sg-intro',String(v))}catch(e){}
+el.classList.add('v'+v);
+var W=innerWidth,H=innerHeight,dy=H*.24;el.style.setProperty('--ang',(-Math.atan2(dy,W)*57.2958).toFixed(2)+'deg');el.style.setProperty('--len',Math.ceil(Math.sqrt(W*W+dy*dy)+40)+'px');
 for(i=0;i<26;i++){var a=R()*Math.PI*2,d=140+R()*220;h+='<i style="--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d).toFixed(0)+'px;--r:'+(a*57.3+90).toFixed(0)+'deg;--l:'+(10+R()*26).toFixed(0)+'px;--dl:'+(R()*.12).toFixed(2)+'s"></i>'}
 el.querySelector('.in-sparks').innerHTML=h;
 document.documentElement.style.overflow='hidden';var done=false,started=false;
@@ -45,6 +55,6 @@ var img=el.querySelector('img');if(img.complete)go();else{img.onload=go;img.oner
 setTimeout(go,1200);setTimeout(end,6000)})();</script>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="app.js?v=20261129e"></script>
 </body>
 </html>
