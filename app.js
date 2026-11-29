@@ -47,17 +47,21 @@ function set3Need(m){var s1=sc(m.key+'s1'),s2=sc(m.key+'s2');return !!(s1&&s2&&w
 function chip(n){var p=PREF[n];return p?'<i class="sd '+p+'" title="'+SIDE[p].nm+'（'+SIDE[p].pf+'）">'+(p==='G'?'東':'西')+'</i>':''}
 
 /* ---------- 計算 ---------- */
+// 東西ポイント：勝ち1つ＝100pt、内野人数1人＝10pt（東西対抗の試合だけ）
+var PT_WIN=100,PT_INN=10;
+function fmt(n){return Number(n).toLocaleString('ja-JP')}
 function compute(){
   var st={},h2h={},cnt={},fin={},war={G:{w:0,d:0,inn:0},S:{w:0,d:0,inn:0},n:0,done:0,total:0,cat:{}};
-  CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0}});
+  CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});
   Object.keys(LT).forEach(function(l){cnt[l]=0;fin[l]=0;LT[l].forEach(function(n){st[l+'|'+n]={n:n,l:l,p:0,w:0,l2:0,d:0,pts:0,inn:0,opp:0}})});
   PM.forEach(function(m){cnt[m.lg]++;var wc=war.cat[m.cat];if(!m.same){war.total++;wc.total++}
     var v=res(m);if(!v)return;fin[m.lg]++;
     var a=st[m.lg+'|'+m.a],b=st[m.lg+'|'+m.b];a.p++;b.p++;a.inn+=v.a;a.opp+=v.b;b.inn+=v.b;b.opp+=v.a;
     if(v.a>v.b){a.w++;b.l2++}else if(v.b>v.a){b.w++;a.l2++}else{a.d++;b.d++}
     h2h[m.lg+'|'+m.a+'|'+m.b]=[v.a,v.b];h2h[m.lg+'|'+m.b+'|'+m.a]=[v.b,v.a];
-    if(!m.same){war.done++;wc.n++;var pa=PREF[m.a],pb=PREF[m.b];war[pa].inn+=v.a;war[pb].inn+=v.b;
-      if(v.a===v.b){war.G.d++;war.S.d++;wc.d++}else{var wp=v.a>v.b?pa:pb;war[wp].w++;wc[wp]++}}});
+    if(!m.same){war.done++;wc.n++;var pa=PREF[m.a],pb=PREF[m.b];war[pa].inn+=v.a;war[pb].inn+=v.b;wc[pa+'p']+=v.a*PT_INN;wc[pb+'p']+=v.b*PT_INN;
+      if(v.a===v.b){war.G.d++;war.S.d++;wc.d++}else{var wp=v.a>v.b?pa:pb;war[wp].w++;wc[wp]++;wc[wp+'p']+=PT_WIN}}});
+  ['G','S'].forEach(function(k){war[k].pt=war[k].w*PT_WIN+war[k].inn*PT_INN});
   Object.keys(st).forEach(function(k){var r=st[k];r.pts=r.w*2+r.d});
   function hh(x,y){var r=h2h[x.l+'|'+x.n+'|'+y.n];return r&&r[0]!==r[1]?(r[0]>r[1]?-1:1):0}
   function cmp(x,y){return (y.pts-x.pts)||(y.inn-x.inn)||hh(x,y)||(x.opp-y.opp)}
@@ -89,22 +93,23 @@ function teamOpts(ph){return '<option value="">'+(ph||'全チームを表示')+'
 function catOpts(){return '<option value="">全部門</option>'+CAT.map(function(c){return '<option value="'+c[0]+'"'+(dview===c[0]?' selected':'')+'>'+c[1]+'</option>'}).join('')}
 
 /* ---------- 東西 合戦 ---------- */
-function warBar(w){var g=w.G.w,s=w.S.w,t=g+s,ps=t?s/t*100:50;
-  return '<div class="war"><div class="war-side S"><span class="war-k">西軍</span><b>'+s+'</b><small>滋賀</small></div><div class="war-vs">勝</div><div class="war-side G"><span class="war-k">東軍</span><b>'+g+'</b><small>岐阜</small></div>'+
-   '<div class="war-bar'+(t?'':' z')+'" aria-label="西軍 '+s+'勝・東軍 '+g+'勝"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span>'+(t?'<i style="left:'+ps.toFixed(1)+'%"></i>':'')+'</div>'+
-   '<p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了'+(w.G.d?'・引き分け '+w.G.d:'')+'</p></div>'}
+function warBar(w){var g=w.G.pt,s=w.S.pt,t=g+s,ps=t?s/t*100:50;
+  function side(k,nm,pf){var x=w[k];return '<div class="war-side '+k+'"><span class="war-k">'+nm+'</span><b>'+fmt(x.pt)+'</b><em>pt</em><small>'+pf+'</small><span class="war-sub">'+x.w+'勝 ／ 内野 '+x.inn+'人</span></div>'}
+  return '<div class="war">'+side('S','西軍','滋賀')+'<div class="war-vs">対</div>'+side('G','東軍','岐阜')+
+   '<div class="war-bar'+(t?'':' z')+'" aria-label="西軍 '+s+'pt・東軍 '+g+'pt"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span>'+(t?'<i style="left:'+ps.toFixed(1)+'%"></i>':'')+'</div>'+
+   '<p class="war-n">勝ち1つ＝100pt・内野1人＝10pt ／ 東西対抗 '+w.done+' / '+w.total+' 試合終了'+(w.G.d?'・引き分け '+w.G.d:'')+'</p></div>'}
 function hero(C){
-  var w=C.war,lead=w.G.w>w.S.w?'G':w.S.w>w.G.w?'S':'',all=w.done===w.total&&w.total>0;
+  var w=C.war,lead=w.G.pt>w.S.pt?'G':w.S.pt>w.G.pt?'S':'',all=w.done===w.total&&w.total>0;
   return '<section class="cover"><div class="cv-img"><img src="img/cover.webp" srcset="img/cover-s.webp 600w, img/cover.webp 1055w" sizes="(max-width:760px) 100vw, 732px" alt="関ケ原合戦2026 天下分け目の一球。西軍 滋賀 × 東軍 岐阜" width="1055" height="1491"></div>'+
    '<div class="cv-meta"><span>令和8年12月6日（日）</span><span>池田町総合体育館</span></div>'+countChip()+'</section>'+
    '<section class="hero"><h2 class="hero-h"><span>東西対抗 戦況</span></h2>'+warBar(w)+
-   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！</div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+Math.abs(w.G.w-w.S.w)+' 勝リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>')+
+   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！<small>'+fmt(w[lead].pt)+'pt 対 '+fmt(w[lead==='G'?'S':'G'].pt)+'pt</small></div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+fmt(Math.abs(w.G.pt-w.S.pt))+'pt リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>')+
    '</section>';
 }
 function catWar(C){
-  return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.G+x.S,ps=t?x.S/t*100:50;
-    return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="S">'+x.S+'</b><div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div><b class="G">'+x.G+'</b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
-   '<p class="note">数字は勝ち数。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
+  return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
+    return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="S">'+fmt(x.Sp)+'<small>'+x.S+'勝</small></b><div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div><b class="G">'+fmt(x.Gp)+'<small>'+x.G+'勝</small></b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
+   '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
 function leaders(C){
   return '<div class="card"><h2>各リーグの首位</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
@@ -182,7 +187,7 @@ function viewInfo(){
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>後援</dt><dd>岐阜新聞・岐阜放送</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加料</dt><dd>決まり次第お知らせします</dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
    '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
-  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗の勝ち数で優勝県を決めます（最終的な決め方は大会本部の発表に従います）。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗のポイントで優勝県を決めます。勝ち1つ＝100pt、試合終了時の内野1人＝10ptで、両軍のポイントを合計します（引き分けは内野人数のポイントだけ）。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
   '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
     return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].sh+' '+LT[l].length}).join('／')+'</small>':'')+'</span></div>'}).join('')+
    '<div class="dvt-r"><span class="dv YJ">幼児</span><span>2チーム<small>お昼に実施（対戦表には含みません）</small></span></div></div></div>'+
