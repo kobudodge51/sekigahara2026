@@ -404,3 +404,48 @@ ul.rules li+li{margin-top:5px}
 .pubcard .note{margin-bottom:10px;text-align:left}
 .pubcard.on{border-top-color:var(--west)}
 .btn.big{width:100%;padding:12px;font-size:16px}
+
+/* 優勝の表示（かきつばた杯と同じ：左に優勝・右にチーム名） */
+.rc{position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:0;padding:12px 6px 10px;border-radius:14px;color:#4A2E00;
+  background:linear-gradient(135deg,#FFF8D6 0%,#FFE27A 30%,#F6B800 55%,#FFE89A 75%,#D99A00 100%);background-size:200% 200%;
+  box-shadow:0 0 0 2px #FFF3B0,0 0 0 4px #E0A100,0 10px 26px rgba(224,161,0,.55),0 0 30px rgba(255,214,90,.6);isolation:isolate}
+@media (prefers-reduced-motion:no-preference){.rc{animation:rcbg 4s ease-in-out infinite,rcglow 2.2s ease-in-out infinite}}
+@keyframes rcbg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes rcglow{0%,100%{box-shadow:0 0 0 2px #FFF3B0,0 0 0 4px #E0A100,0 10px 26px rgba(224,161,0,.5),0 0 20px rgba(255,214,90,.4)}50%{box-shadow:0 0 0 2px #FFF3B0,0 0 0 4px #E0A100,0 10px 30px rgba(224,161,0,.7),0 0 40px rgba(255,214,90,.9)}}
+.rc::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);z-index:1}
+@media (prefers-reduced-motion:no-preference){.rc::after{animation:rsheen 2.8s ease-in-out infinite}}
+.rc-crown{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+@media (prefers-reduced-motion:no-preference){.rc-crown{animation:crown 1.8s ease-in-out infinite}}
+@keyframes crown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}
+.rc small{font-family:var(--mincho);font-size:12px;letter-spacing:.2em;color:#8A5A00;position:relative;z-index:2}
+.rc b{position:relative;z-index:2;font-family:var(--mincho);font-weight:400;font-size:clamp(15px,4.6vw,24px);line-height:1.2;word-break:keep-all;overflow-wrap:anywhere;color:#3A2200;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.rc em{position:relative;z-index:2;font-style:normal;font-size:11px;font-weight:700;color:#7A4E00}
+.rc-sp i{position:absolute;width:8px;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.3}
+@media (prefers-reduced-motion:no-preference){.rc-sp i{animation:tw 1.8s ease-in-out infinite}}
+@keyframes rsheen{0%{left:-50%}55%,100%{left:130%}}
+.rc.rc-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;text-align:left;padding:14px 18px}
+.rc-row .rc-l{display:grid;justify-items:center;gap:0;padding-right:14px;border-right:2px solid rgba(120,80,0,.25)}
+.rc-row .rc-crown{position:static;font-size:26px;line-height:1;transform:none;animation:none}
+.rc-row .rc-l small{font-family:var(--mincho);font-size:20px;letter-spacing:.06em;margin:0}
+.rc-row .rc-r{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-width:0}
+.rc-row .rc-r b{font-size:clamp(19px,5.4vw,26px);line-height:1.2;overflow-wrap:anywhere}
+.rc-row .rc-r em{font-style:normal;font-size:14px;font-weight:700;opacity:.85;white-space:nowrap}
+.rc.rc-row{grid-template-areas:none;grid-template-columns:auto minmax(0,1fr);justify-content:stretch;justify-items:stretch;column-gap:14px;padding:12px 16px}
+.rc-row .rc-l,.rc-row .rc-r,.rc-row .rc-crown,.rc-row small,.rc-row b,.rc-row em{grid-area:auto}
+.rc-row .rc-l{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc-row .rc-l small{writing-mode:horizontal-tb;letter-spacing:.08em;font-size:20px;white-space:nowrap;color:#8A5A00}
+.rc-row .rc-r{position:relative;z-index:2;justify-content:flex-start}
+.rc-row .rc-r b{font-size:clamp(18px,5.2vw,26px)}
+.rc-row .rc-sp{position:absolute;inset:0;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.rc-row .rc-l small{font-weight:800}
+.rc-row .rc-r b{font-weight:800}
+.hero .rc{margin-top:12px}
+.ld-c{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ld-c:last-child{border-bottom:0}
+.ld-c .rc.rc-row{padding:8px 14px;gap:10px}
+.ld-c .rc-row .rc-l small{font-size:16px}
+.ld-c .rc-row .rc-crown{font-size:20px}
+.ld-c .rc-row .rc-r b{font-size:clamp(16px,4.6vw,21px)}
+.ld-c .rc-row .rc-r em{font-size:12.5px}
+.victor-pt{margin:8px 0 0;font:700 13px/1.4 var(--mincho);color:#fff}

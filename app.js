@@ -103,7 +103,7 @@ function hero(C){
   return '<section class="cover"><div class="cv-img"><img src="img/cover.webp" srcset="img/cover-s.webp 600w, img/cover.webp 1055w" sizes="(max-width:760px) 100vw, 732px" alt="関ケ原合戦2026 天下分け目の一球。西軍 滋賀 × 東軍 岐阜" width="1055" height="1491"></div>'+
    '<div class="cv-meta"><span>令和8年12月6日（日）</span><span>池田町総合体育館</span></div>'+countChip()+'</section>'+
    '<section class="hero"><h2 class="hero-h"><span>東西対抗 戦況</span></h2>'+(hidden()?secretWar(w):warBar(w)+(state.hide?'<p class="hide-adm">🔒 いまは一般の画面では隠しています（管理者だけに表示）</p>':''))+(hidden()?'':
-   (all&&lead?'<div class="victor '+lead+'">🏆 '+SIDE[lead].nm+'（'+SIDE[lead].pf+'県）の勝利！<small>'+fmt(w[lead].pt)+'pt 対 '+fmt(w[lead==='G'?'S':'G'].pt)+'pt</small></div>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+fmt(Math.abs(w.G.pt-w.S.pt))+'pt リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>'))+
+   (all&&lead?champBox('優勝',SIDE[lead].nm,SIDE[lead].pf+'県')+'<p class="victor-pt">'+fmt(w[lead].pt)+'pt 対 '+fmt(w[lead==='G'?'S':'G'].pt)+'pt</p>':lead&&w.done?'<p class="hero-lead">いま <b class="'+lead+'">'+SIDE[lead].nm+'</b> が '+fmt(Math.abs(w.G.pt-w.S.pt))+'pt リード</p>':!w.done?'<p class="hero-lead">天下分け目の一球、まもなく開戦。</p>':'<p class="hero-lead">両軍 互角！</p>'))+
    '</section>';
 }
 function hidden(){return state.hide&&!isAdmin()}
@@ -111,6 +111,8 @@ function secretWar(w){return '<div class="war secret"><div class="war-side S"><s
   '<div class="war-bar z"></div><p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了</p></div><p class="hero-lead">勝負の行方は… 閉会式で発表！</p>'}
 function hideCard(){return '<div class="card pubcard'+(state.hide?' on':'')+'"><h2>'+(state.hide?'🔒 東西ポイントを隠しています':'👀 東西ポイントは公開中')+'</h2><p class="note">'+(state.hide?'一般の画面では、東軍・西軍のポイントと部門別の東西戦績が「？？？」になっています（試合ごとの結果と順位は見えます）。管理者の画面には本当の数字が出ています。':'後半、勝負の行方を閉会式まで伏せたいときに押してください。一般の画面で、東軍・西軍のポイントと部門別の東西戦績が隠れます。')+'</p>'+
   (state.hide?'<button type="button" class="btn primary big" data-hide="0">🎉 東西ポイントを公開する</button>':'<button type="button" class="btn big" data-hide="1">🔒 東西ポイントを隠す</button>')+'</div>'}
+function champBox(label,name,pref){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
+  return '<div class="rc rc-row"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>'+label+'</small></div><div class="rc-r"><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>（'+esc(pref)+'）</em>':'')+'</div></div>'}
 function catWar(C){
   if(hidden())return '<div class="card"><h2>部門別の東西戦績</h2><p class="note" style="font-size:14px;text-align:center;padding:12px 0">🔒 閉会式まで非公開です</p></div>';
   return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
@@ -118,7 +120,8 @@ function catWar(C){
    '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
 function leaders(C){
-  return '<div class="card"><h2>各リーグの首位</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
+  return '<div class="card"><h2>各リーグの首位・優勝</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
+    if(C.done[l]&&(!r.tied||state.adj[l+'|'+r.n]))return '<div class="ld-c"><span class="ld-l">'+LG[l].nm+'</span>'+champBox('優勝',r.n,SIDE[PREF[r.n]].pf+'県')+'</div>';
     return '<div class="ld-r'+(C.done[l]?' fix':'')+'"><span class="ld-l">'+LG[l].nm+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(C.done[l]?'<em>優勝</em>':on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')}).join('')+'</div></div>';
 }
 function recent(){
