@@ -64,12 +64,14 @@ function compute(){
   ['G','S'].forEach(function(k){war[k].pt=war[k].w*PT_WIN+war[k].inn*PT_INN});
   Object.keys(st).forEach(function(k){var r=st[k];r.pts=r.w*2+r.d});
   function hh(x,y){var r=h2h[x.l+'|'+x.n+'|'+y.n];return r&&r[0]!==r[1]?(r[0]>r[1]?-1:1):0}
-  function cmp(x,y){return (y.pts-x.pts)||(y.inn-x.inn)||hh(x,y)||(x.opp-y.opp)}
+  // 順位：①勝点 ②平均内野人数（内野人数の合計÷試合数）。それでも同じなら同率
+  function avg(r){return r.p?r.inn/r.p:0}
+  function cmp(x,y){return (y.pts-x.pts)||(Math.round(avg(y)*1000)-Math.round(avg(x)*1000))}
   var lg={},done={};
   Object.keys(LT).forEach(function(l){
     var arr=LT[l].map(function(n){return st[l+'|'+n]});
-    arr.sort(function(x,y){return cmp(x,y)||((+state.adj[l+'|'+y.n]||0)-(+state.adj[l+'|'+x.n]||0))||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
-    arr.forEach(function(r,i){r.rank=i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)})});
+    arr.sort(function(x,y){return cmp(x,y)||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
+    arr.forEach(function(r,i){r.avg=avg(r);r.rank=i>0&&!cmp(arr[i-1],r)?arr[i-1].rank:i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)})});
     done[l]=cnt[l]>0&&fin[l]===cnt[l];lg[l]=arr});
   var played=0;PM.forEach(function(m){if(res(m))played++});
   return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin};
@@ -122,7 +124,7 @@ function catWar(C){
 }
 function leaders(C){
   return '<div class="card"><h2>各リーグの首位・優勝</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
-    if(C.done[l]&&(!r.tied||state.adj[l+'|'+r.n]))return '<div class="ld-c"><span class="ld-l">'+LG[l].nm+'</span>'+champBox('優勝',r.n,SIDE[PREF[r.n]].pf+'県')+'</div>';
+    if(C.done[l]){var tops=C.lg[l].filter(function(x){return x.rank===1});return '<div class="ld-c"><span class="ld-l">'+LG[l].nm+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県')}).join('')+'</div>'}
     return '<div class="ld-r'+(C.done[l]?' fix':'')+'"><span class="ld-l">'+LG[l].nm+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(C.done[l]?'<em>優勝</em>':on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')}).join('')+'</div></div>';
 }
 function recent(){
@@ -169,8 +171,8 @@ function adjBtn(l,n){var k=l+'|'+n,a=+state.adj[k]||0;return '<span class="adj">
 var NUMS='①②③④⑤⑥⑦⑧';
 function leagueCard(C,l){
   var arr=C.lg[l],ts=LT[l];
-  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野</th><th>相手<br>内野</th></tr></thead><tbody>'+
-   arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同点・本部判断</span>':'')+(isAdmin()&&r.tied?adjBtn(l,r.n):'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td></tr>'}).join('')+'</tbody></table></div>';
+  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野<br>合計</th><th>平均<br>内野</th></tr></thead><tbody>'+
+   arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同率</span>':'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+(r.p?r.avg.toFixed(2):'–')+'</td></tr>'}).join('')+'</tbody></table></div>';
   if(l==='D1G')return h+'<div class="mlist" style="margin-top:12px">'+PM.filter(function(m){return m.lg==='D1G'}).map(function(m){return matchHTML(m,false,true)}).join('')+'</div><p class="note sm">D1Gは3セットを必ず行い、1セットごとに勝ち1つ（勝点2）として数えます。東西戦績にも1セット＝1勝で入ります。</p></div>';
   h+='<div class="tbl-wrap"><table class="mx"><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+NUMS[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
    ts.map(function(a,i){return '<tr><td class="name"><span class="nn">'+NUMS[i]+'</span>'+esc(a)+'</td>'+ts.map(function(b,j){if(i===j)return '<td class="diag"></td>';
@@ -182,7 +184,7 @@ function leagueCard(C,l){
 function viewLeague(C){
   var c=CAT.filter(function(x){return x[0]===lview})[0]||CAT[0];
   var h='<div class="hd"><h2>リーグ順位</h2>'+seg('lview',c[0],CAT.map(function(x){return [x[0],x[1]]}))+
-   '<p class="note">勝ち2点・引き分け1点・負け0点。勝点が同じときは ①味方内野人数の合計が多い ②直接対戦の勝者 ③相手内野人数の合計が少ない の順で並べ、それでも決まらなければ本部が判断します。</p></div>';
+   '<p class="note">勝ち2点・引き分け1点・負け0点。①勝点が多い順 ②勝点が同じときは平均内野人数（各試合終了時の内野人数の合計÷試合数）が多い順 で順位を決めます。それでも同じときは同率（1位なら同率優勝）です。</p></div>';
   c[2].forEach(function(l){h+=leagueCard(C,l)});
   return h;
 }
@@ -197,7 +199,7 @@ function viewInfo(){
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加料</dt><dd>決まり次第お知らせします</dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
    '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
-  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点の勝点で順位を決めます。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗のポイントで優勝県を決めます。勝ち1つ＝100pt、試合終了時の内野1人＝10ptで、両軍のポイントを合計します（引き分けは内野人数のポイントだけ）。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点。①勝点 ②平均内野人数（内野人数の合計÷試合数）の順で順位を決め、それでも同じときは同率優勝とします。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗のポイントで優勝県を決めます。勝ち1つ＝100pt、試合終了時の内野1人＝10ptで、両軍のポイントを合計します（引き分けは内野人数のポイントだけ）。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（2チーム）はお昼の時間に行います。'])+'</div>'+
   '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
     return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].sh+' '+LT[l].length}).join('／')+'</small>':'')+'</span></div>'}).join('')+
    '<div class="dvt-r"><span class="dv YJ">幼児</span><span>2チーム<small>お昼に実施（対戦表には含みません）</small></span></div></div></div>'+
