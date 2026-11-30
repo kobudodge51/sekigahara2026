@@ -545,3 +545,5 @@ table.mx td small{font-size:9.5px;display:block}
 table.st th{font-size:10.5px!important;line-height:1.15;padding:4px 1px!important;word-break:keep-all}
 table.st th:nth-last-child(-n+2),table.st td:nth-last-child(-n+2){width:38px!important}
 table.st td:not(.name){padding:6px 1px;font-size:12.5px}
+.dv.TS{background:linear-gradient(90deg,#1e3170,#b3201c);color:#fff;border-color:#c9a24f}
+.break.ts div{background:linear-gradient(90deg,#14266a,#0e1530 50%,#9a1713);color:#f0d385;border:1px solid #c9a24f}.break.ts small{color:#fff}
