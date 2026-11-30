@@ -52,15 +52,15 @@ var PT_WIN=100,PT_INN=10;
 function fmt(n){return Number(n).toLocaleString('ja-JP')}
 function compute(){
   var st={},h2h={},cnt={},fin={},war={G:{w:0,d:0,inn:0},S:{w:0,d:0,inn:0},n:0,done:0,total:0,cat:{}};
-  CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});
+  CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});war.lg={};Object.keys(LT).forEach(function(l){war.lg[l]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});
   Object.keys(LT).forEach(function(l){cnt[l]=0;fin[l]=0;LT[l].forEach(function(n){st[l+'|'+n]={n:n,l:l,p:0,w:0,l2:0,d:0,pts:0,inn:0,opp:0}})});
-  PM.forEach(function(m){cnt[m.lg]++;var wc=war.cat[m.cat];if(!m.same){war.total++;wc.total++}
+  PM.forEach(function(m){cnt[m.lg]++;var wc=war.cat[m.cat],wl=war.lg[m.lg];if(!m.same){war.total++;wc.total++;wl.total++}
     var v=res(m);if(!v)return;fin[m.lg]++;
     var a=st[m.lg+'|'+m.a],b=st[m.lg+'|'+m.b];a.p++;b.p++;a.inn+=v.a;a.opp+=v.b;b.inn+=v.b;b.opp+=v.a;
     if(v.a>v.b){a.w++;b.l2++}else if(v.b>v.a){b.w++;a.l2++}else{a.d++;b.d++}
     h2h[m.lg+'|'+m.a+'|'+m.b]=[v.a,v.b];h2h[m.lg+'|'+m.b+'|'+m.a]=[v.b,v.a];
-    if(!m.same){war.done++;wc.n++;var pa=PREF[m.a],pb=PREF[m.b];war[pa].inn+=v.a;war[pb].inn+=v.b;wc[pa+'p']+=v.a*PT_INN;wc[pb+'p']+=v.b*PT_INN;
-      if(v.a===v.b){war.G.d++;war.S.d++;wc.d++}else{var wp=v.a>v.b?pa:pb;war[wp].w++;wc[wp]++;wc[wp+'p']+=PT_WIN}}});
+    if(!m.same){war.done++;wc.n++;var pa=PREF[m.a],pb=PREF[m.b];war[pa].inn+=v.a;war[pb].inn+=v.b;wc[pa+'p']+=v.a*PT_INN;wc[pb+'p']+=v.b*PT_INN;wl.n++;wl[pa+'p']+=v.a*PT_INN;wl[pb+'p']+=v.b*PT_INN;
+      if(v.a===v.b){war.G.d++;war.S.d++;wc.d++;wl.d++}else{var wp=v.a>v.b?pa:pb;war[wp].w++;wc[wp]++;wc[wp+'p']+=PT_WIN;wl[wp]++;wl[wp+'p']+=PT_WIN}}});
   ['G','S'].forEach(function(k){war[k].pt=war[k].w*PT_WIN+war[k].inn*PT_INN});
   Object.keys(st).forEach(function(k){var r=st[k];r.pts=r.w*2+r.d});
   function hh(x,y){var r=h2h[x.l+'|'+x.n+'|'+y.n];return r&&r[0]!==r[1]?(r[0]>r[1]?-1:1):0}
@@ -174,7 +174,7 @@ function adjBtn(l,n){var k=l+'|'+n,a=+state.adj[k]||0;return '<span class="adj">
 var NUMS='①②③④⑤⑥⑦⑧';
 function leagueCard(C,l){
   var arr=C.lg[l],ts=LT[l];
-  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野<br>合計</th><th>平均<br>内野</th></tr></thead><tbody>'+
+  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3>'+(C.war.lg[l].total?ptBox(C.war.lg[l],LG[l].nm+' の東西ポイント'):'<p class="note sm" style="margin:0 0 8px">同県同士の対戦のみのため、東西ポイントはありません。</p>')+'<div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野<br>合計</th><th>平均<br>内野</th></tr></thead><tbody>'+
    arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同率</span>':'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+(r.p?r.avg.toFixed(2):'–')+'</td></tr>'}).join('')+'</tbody></table></div>';
   if(l==='D1G')return h+'<div class="mlist" style="margin-top:12px">'+PM.filter(function(m){return m.lg==='D1G'}).map(function(m){return matchHTML(m,false,true)}).join('')+'</div><p class="note sm">D1Gは3セットを必ず行い、1セットごとに勝ち1つ（勝点2）として数えます。東西戦績にも1セット＝1勝で入ります。</p></div>';
   h+='<div class="tbl-wrap"><table class="mx"><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+NUMS[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
@@ -184,10 +184,16 @@ function leagueCard(C,l){
    '<p class="note sm">表の空欄は対戦なし（同県同士の対戦は原則組んでいません）。数字の欄は試合番号です。</p></div>';
   return h;
 }
+function ptBox(x,title,big){
+  if(hidden())return '<div class="ptb'+(big?' big':'')+'"><div class="ptb-h">'+title+'</div><p class="ptb-hide">🔒 東西ポイントは閉会式まで非公開です</p></div>';
+  var t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
+  return '<div class="ptb'+(big?' big':'')+'"><div class="ptb-h">'+title+'<small>東西対抗 '+x.n+'/'+x.total+'試合</small></div><div class="ptb-r"><div class="ptb-s S"><span>西軍 滋賀</span><b>'+fmt(x.Sp)+'<em>pt</em></b><small>'+x.S+'勝</small></div><div class="ptb-s G"><span>東軍 岐阜</span><b>'+fmt(x.Gp)+'<em>pt</em></b><small>'+x.G+'勝</small></div></div>'+
+   '<div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div></div>'}
 function viewLeague(C){
   var c=CAT.filter(function(x){return x[0]===lview})[0]||CAT[0];
   var h='<div class="hd"><h2>リーグ順位</h2>'+seg('lview',c[0],CAT.map(function(x){return [x[0],x[1]]}))+
    '<p class="note">勝ち2点・引き分け1点・負け0点。①勝点が多い順 ②勝点が同じときは平均内野人数（各試合終了時の内野人数の合計÷試合数）が多い順 で順位を決めます。それでも同じときは同率（1位なら同率優勝）です。</p></div>';
+  h+=ptBox(C.war.cat[c[0]],c[1]+' 部門の東西ポイント',true);
   c[2].forEach(function(l){h+=leagueCard(C,l)});
   return h;
 }
