@@ -491,3 +491,38 @@ table.bt tr.tot th,table.bt tr.tot td{border-top:0}}
 @media (max-width:520px){td.calc input.bud{width:4.4em}}
 .ld-c .rc+.rc{margin-top:6px}
 .dd-n{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+
+/* 部門の参加費 */
+.dvt-r{grid-template-columns:108px 1fr auto!important}
+.dvt-r .fee{font:800 15px/1.4 var(--mincho);white-space:nowrap;color:var(--acc)}
+/* 参加チーム（西軍・東軍の2列） */
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:6px}
+.tg-s{border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.tg-s.S{border-top:3px solid var(--west)}.tg-s.G{border-top:3px solid var(--east)}
+.tg-k{font:800 12.5px/1.3 var(--mincho);display:flex;justify-content:space-between;padding:0 2px 2px}
+.tg-s.S .tg-k{color:var(--west)}.tg-s.G .tg-k{color:var(--east)}
+.tg-k small{font:700 11px/1.3 system-ui,sans-serif;color:var(--sub)}
+.tg-t{display:block;width:100%;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:7px;padding:5px 7px;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer;overflow-wrap:anywhere}
+.tg-t:hover{border-color:var(--gold)}
+.tg-t.hl{background:color-mix(in srgb,var(--gold) 30%,transparent);border-color:var(--gold)}
+/* 順位表・対戦表を横スクロールなしで */
+table.st{table-layout:fixed;width:100%}
+table.st th,table.st td{padding:6px 2px;font-size:12.5px}
+table.st th:first-child,table.st td:first-child{width:26px}
+table.st th:not(.name):not(:first-child),table.st td:not(.name):not(:first-child){width:25px}
+table.st th:nth-last-child(-n+2),table.st td:nth-last-child(-n+2){width:34px}
+table.st td.name{min-width:0!important;overflow-wrap:anywhere;line-height:1.3;font-size:13px}
+table.mx{table-layout:fixed;width:100%}
+table.mx th,table.mx td{min-width:0!important;padding:3px 1px;font-size:11px}
+table.mx th.name,table.mx td.name{width:32%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25;font-size:11.5px;padding:3px 4px}
+table.mx td span{font-size:12px}
+table.mx td small{font-size:9.5px;display:block}
+@media (min-width:640px){table.st th,table.st td{font-size:14px;padding:7px 4px}table.st th:not(.name),table.st td:not(.name){width:44px!important}table.mx th,table.mx td{font-size:12.5px}table.mx td small{font-size:11px}}
+/* ポイントの計算方法 */
+.how-f{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px}
+.how-f span{background:var(--soft);border:1px solid var(--gold);border-radius:10px;padding:7px 10px;font:800 clamp(14px,4.2vw,18px)/1.2 var(--mincho);white-space:nowrap}
+.how-f span b{color:var(--acc);margin-right:4px}
+.how-f i{font-style:normal;font:800 20px/1 var(--mincho);color:var(--gold)}
+.how ul.rules{font-size:13.5px}
+.how-ex{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.7}
+.how-ex b{color:var(--acc)}
