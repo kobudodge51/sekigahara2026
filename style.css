@@ -490,3 +490,4 @@ table.bt tr.tot{border-bottom:0;border-top:2px solid var(--gold)}
 table.bt tr.tot th,table.bt tr.tot td{border-top:0}}
 @media (max-width:520px){td.calc input.bud{width:4.4em}}
 .ld-c .rc+.rc{margin-top:6px}
+.dd-n{display:block;font-size:12px;color:var(--sub);margin-top:2px}
