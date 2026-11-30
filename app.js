@@ -207,7 +207,7 @@ function viewInfo(){
   function ul(a){return '<ul class="rules">'+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
   var nT=0;Object.keys(LT).forEach(function(l){if(l!=='TS')nT+=LT[l].length});
   return '<div class="card"><h2>大会要項</h2><dl class="info">'+
-   '<dt>大会名</dt><dd>関ケ原合戦2026</dd><dt>日時</dt><dd>令和8年12月6日（日）9:00〜17:00（試合終了予定）</dd>'+
+   '<dt>大会名</dt><dd>関ケ原合戦2026</dd><dt>日時</dt><dd>令和8年12月6日（日）9:00〜17:15（試合終了予定）</dd>'+
    '<dt>会場</dt><dd>池田町総合体育館<br>岐阜県揖斐郡池田町小寺722-1<br><a href="https://www.google.com/maps/search/?api=1&query=%E6%B1%A0%E7%94%B0%E7%94%BA%E7%B7%8F%E5%90%88%E4%BD%93%E8%82%B2%E9%A4%A8" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd>'+
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加費</dt><dd>'+['OF','JR','LT','U15','PF','MM'].map(function(k){return CATNM[k]+'　'+FEE[k].toLocaleString('ja-JP')+'円'}).join('<br>')+'<small class="dd-n">D1G・幼児は無料です。</small></dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
