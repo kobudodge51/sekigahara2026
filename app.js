@@ -35,7 +35,7 @@ var state={scores:{},adj:{},hide:false}, sb=null, cred=null, loaded=false, onlin
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 try{cred=JSON.parse(ls('sg26-cred')||'null')}catch(e){cred=null}
-var tab=ss('sg-tab')||'top', filter=ls('sg-filter')||'', dview=ls('sg-div')||'', lview=ls('sg-ldiv')||'OF', efil=ss('sg-efil')||'all';
+var seatPick=null,tab=ss('sg-tab')||'top', filter=ls('sg-filter')||'', dview=ls('sg-div')||'', lview=ls('sg-ldiv')||'OF', efil=ss('sg-efil')||'all';
 if(!CATNM[lview])lview='OF';
 function isAdmin(){return !!cred}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -84,6 +84,7 @@ var ICON={
   flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
   sched:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg>',
   league:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 14.5h18M9 4v16"/></svg>',
+  seat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 9h2v6H7zM15 9h2v6h-2z"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
   money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h4M7 16h4M15 12v5M13 14.5h4"/></svg>',
   entry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
@@ -198,6 +199,42 @@ function viewLeague(C){
    '<p class="note">勝ち2点・引き分け1点・負け0点。①勝点が多い順 ②勝点が同じときは平均内野人数（各試合終了時の内野人数の合計÷試合数）が多い順 で順位を決めます。それでも同じときは同率（1位なら同率優勝）です。</p></div>';
   h+=ptBox(C.war.cat[c[0]],c[1]+' 部門の東西ポイント',true);
   c[2].forEach(function(l){h+=leagueCard(C,l)});
+  return h;
+}
+
+/* ---------- 座席表（大会本部発表の座席表より） ---------- */
+// [表示名, x, y, w, h, 種類, 検索キー]  座標は座席表PDFの位置（左上 95,170 / 幅1005×高595）
+var SEATS=[
+ ['滋賀Jr.スポーツクラブ',190,175,90,58,'t','滋賀Jr'],['滋賀県リトルチーム',280,175,90,58,'o','SL'],['BLUE SPIRITS',370,175,90,58,'t','BLUE'],['蒲生ファイターズ',460,175,90,58,'t','蒲生'],['滋賀県リトルチーム',550,175,91,58,'o','SL'],
+ ['レイクイーストファイヤーズ',641,175,90,58,'t','レイクイースト'],['甲賀流忍者SASUKE',731,175,91,58,'t','甲賀流忍者SASUKE'],['S.H.SUNS',822,175,90,58,'t','S.H'],['三雲FIREアタッカーズ',912,175,90,58,'t','三雲'],
+ ['甲賀流忍者火影',100,263,90,58,'t','甲賀流忍者火影'],['Rush',100,321,90,58,'t','Rush'],['Feujon Jr.',100,379,90,58,'t','Feujon'],['島ジェネシス',100,437,90,59,'t','島ジェネシス'],['ガンバNexus',100,496,90,58,'t','ガンバNexus'],['R-CONNECT',100,554,90,58,'t','R-CONNECT'],['ガンバベアーズ',100,612,90,59,'t','ガンバベアーズ'],
+ ['岐阜県リトル・幼児チーム',190,700,90,58,'o','GL'],['SOUL MAX池田',280,700,90,58,'t','SOUL MAX'],['JOUSEI EAGLE',370,700,90,58,'t','JOUSEI'],['プラネット',460,700,90,58,'t','プラネット'],['島デビルズ',550,700,91,58,'t','島デビ'],
+ ['TRICK SQUARE',641,700,90,58,'t','TRICK'],['GOLDENWINGS',731,700,91,58,'t','GOLDENWINGS'],['ひだ闘球Monsters',822,700,90,58,'t','ひだ'],['6ネンズ98',912,700,90,58,'t','6ネンズ']];
+var SEAT_MARK=[['退場口',282,236,89,26],['退場口',282,671,89,28],['本部',521,671,180,28],['入場口',191,409,30,86,'v'],['ステージ',1062,263,31,408,'v'],['オフィシャル',551,379,30,117,'v'],['オフィシャル',641,379,30,117,'v']];
+function seatOf(n){if(!n)return null;var lg=null;Object.keys(LT).forEach(function(l){if(LT[l].indexOf(n)>=0)lg=l});
+  if(lg==='LT')return PREF[n]==='S'?'SL':'GL';
+  var best=null;SEATS.forEach(function(x){if(x[5]==='t'&&n.indexOf(x[6])===0&&(!best||x[6].length>best.length))best=x[6]});return best}
+function seatSide(x){return x[2]<240?'上段（退場口・Bコートの奥側）':x[2]>690?'下段（本部側）':'左側（入場口側）'}
+function viewSeat(){
+  var key=filter?seatOf(filter):seatPick;
+  function pc(v,o,w){return ((v-o)/w*100).toFixed(2)+'%'}
+  function box(x,cls){return 'left:'+pc(x[1],95,1005)+';top:'+pc(x[2],170,595)+';width:'+pc(x[3]+95,95,1005)+';height:'+pc(x[4]+170,170,595)}
+  var h='<div class="hd"><h2>会場の座席表</h2><p class="note">応援席は1列目です。譲り合ってご使用ください。</p>'+
+   '<select id="team-filter" class="sel" aria-label="チームの席を探す">'+teamOpts('チームを選ぶと席が光ります')+'</select></div>';
+  if(filter){var nm=key?SEATS.filter(function(x){return x[6]===key})[0][0]:'';
+    h+='<div class="seat-ans'+(key?'':' none')+'">'+(key?'<b>'+esc(filter)+'</b> の席は<br><span>'+esc(nm)+'</span> の場所です'+(key==='SL'||key==='GL'?'':'<small>'+seatSide(SEATS.filter(function(x){return x[6]===key})[0])+'</small>'):'<b>'+esc(filter)+'</b> は、同じクラブのオフィシャルチームの席をご利用ください。<small>座席表に名前がないため、チームの方にご確認ください。</small>')+'</div>'}
+  if(!filter&&seatPick){var sn=SEATS.filter(function(x){return x[6]===seatPick})[0][0],who=[];Object.keys(LT).forEach(function(l){if(l==='TS')return;LT[l].forEach(function(n){if(seatOf(n)===seatPick)who.push(n)})});if(seatPick==='GL')who.push('ぷちとうぐん（幼児）');
+    h+='<div class="seat-ans"><span>'+esc(sn)+'</span> の場所を使うチーム<div class="seat-who">'+who.map(function(n){return '<em>'+esc(n)+'</em>'}).join('')+'</div></div>'}
+  h+='<div class="seatmap" role="img" aria-label="池田町総合体育館の座席表"><div class="sm-in">'+
+   '<div class="sm-court" style="'+box(['',250,293,241,348])+'"><i style="'+'left:24.9%;top:16.7%;width:49.8%;height:66.7%'+'"></i><i class="mid" style="left:24.9%;top:50%;width:49.8%;height:0"></i><b>B</b></div>'+
+   '<div class="sm-court" style="'+box(['',731,293,241,348])+'"><i style="left:24.9%;top:16.7%;width:49.8%;height:66.7%"></i><i class="mid" style="left:24.9%;top:50%;width:49.8%;height:0"></i><b>A</b></div>'+
+   '<div class="sm-line" style="left:'+pc(611,95,1005)+';top:'+pc(233,170,595)+';height:'+((700-233)/595*100).toFixed(2)+'%"></div>'+
+   SEAT_MARK.map(function(x){return '<div class="sm-mark'+(x[5]?' v':'')+'" style="'+box(x)+'"><span>'+x[0]+'</span></div>'}).join('')+
+   SEATS.map(function(x){return '<button type="button" class="sm-seat '+x[5]+(key&&x[6]===key?' on':'')+'" data-seat="'+esc(x[6])+'" style="'+box(x)+'"><span>'+esc(x[0])+'</span></button>'}).join('')+
+   '</div></div>';
+  h+='<p class="note sm">※参加チームが多いため、ジュニア・D1G・パパ・ママの部は、オフィシャルのチームと同じ場所をご利用ください。リトルは各県のリトルチームの場所（オレンジ）、幼児は岐阜県リトル・幼児チームの場所です。</p>';
+  function grp(title,f){return '<h3 class="tb-h">'+title+'</h3><div class="seat-list">'+SEATS.filter(function(x,i){return f(x)&&SEATS.findIndex(function(y){return y[6]===x[6]})===i}).map(function(x){return '<button type="button" class="sl-i '+x[5]+(key&&x[6]===key?' on':'')+'" data-seat="'+esc(x[6])+'">'+esc(x[0])+'</button>'}).join('')+'</div>'}
+  h+='<div class="card">'+grp('上段（退場口・奥側）',function(x){return x[2]<240})+grp('左側（入場口側）',function(x){return x[2]>240&&x[2]<690})+grp('下段（本部側）',function(x){return x[2]>690})+'</div>';
   return h;
 }
 
@@ -347,8 +384,8 @@ function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
   var th=document.documentElement.getAttribute('data-theme');
-  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='money'&&isAdmin()?viewMoney():tab==='login'?viewLogin():viewTop(C);
-  var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['info','要項',ICON.info]];
+  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='seat'?viewSeat():tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='money'&&isAdmin()?viewMoney():tab==='login'?viewLogin():viewTop(C);
+  var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['seat','座席',ICON.seat],['info','要項',ICON.info]];
   if(isAdmin()){tabs.push(['entry','入力',ICON.entry]);tabs.push(['money','収支',ICON.money])}
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
   document.body.classList.toggle('wide',tab==='entry');
@@ -384,6 +421,7 @@ function werr(e){console.error(e);toast('保存できませんでした。電波
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-th]');if(t){var v=t.getAttribute('data-th');document.documentElement.setAttribute('data-theme',v);ls('sg-theme',v);render();return}
   t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');ss('sg-tab',tab==='login'?'top':tab);render();window.scrollTo(0,0);if(tab==='entry')focusFirst();return}
+  t=e.target.closest('[data-seat]');if(t){var sk=t.getAttribute('data-seat');seatPick=seatPick===sk&&!filter?null:sk;filter='';ls('sg-filter','');render();return}
   t=e.target.closest('[data-team]');if(t){var tn=t.getAttribute('data-team');filter=filter===tn?'':tn;ls('sg-filter',filter);render();if(filter){var g=document.getElementById('team-games');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})}return}
   t=e.target.closest('[data-seg]');if(t){var k=t.getAttribute('data-seg'),v2=t.getAttribute('data-v');if(k==='lview'){lview=v2;ls('sg-ldiv',v2)}if(k==='efil'){efil=v2;ss('sg-efil',v2);render();focusFirst();return}render();return}
   if(e.target.closest('#logout')){BUD=null;cred=null;ls('sg26-cred',null);tab='top';render();toast('ログアウトしました');return}
