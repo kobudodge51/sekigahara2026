@@ -166,7 +166,7 @@ function viewSched(C){
     if(A&&A.lg==='TS'&&A.time===TS_FIRST&&!filter&&(!dview||dview==='TS'))h+='<div class="break ts"><div>⚔️ 大将戦　東軍監督 × 西軍監督<small>2試合・東西ポイント2倍（勝ち200pt＋内野1人20pt）</small></div></div>';
     var cA=!A&&CONT['A|'+t],cB=!B&&CONT['B|'+t];
     if(show([A,B,cA&&cA.m,cB&&cB.m])){any=true;h+='<section class="slot"><div class="slot-h"><span class="time">'+t+'</span></div><div class="courts">'+(cA?contHTML(cA):matchHTML(A,A&&nx[A.key]))+(cB?contHTML(cB):matchHTML(B,B&&nx[B.key]))+'</div></section>'}
-    if(t===LUNCH_AFTER&&!filter&&!dview)h+='<div class="break"><div>🍙 昼休憩 11:53〜12:28（35分）<small>幼児の部（東軍：ぷちとうぐん）はお昼に行います</small></div></div>';
+    if(t===LUNCH_AFTER&&!filter&&!dview)h+='<div class="break"><div>🍙 昼休憩 11:53〜12:28（35分）<small>幼児の部（東軍：ぷちとうぐん・6ネンズひよこ・JOUSEI KIDS）はお昼に行います</small></div></div>';
   });
   if(!any)h+='<p class="note" style="text-align:center;padding:24px 0">該当する試合がありません。</p>';
   h+='<div class="break"><div>🏆 閉会式・表彰<small>全試合終了後</small></div></div>';
@@ -202,6 +202,7 @@ function viewLeague(C){
   return h;
 }
 
+var YOJI=['ぷちとうぐん','6ネンズひよこ','JOUSEI KIDS'];
 /* ---------- 座席表（大会本部発表の座席表より） ---------- */
 // [表示名, x, y, w, h, 種類, 検索キー]  座標は座席表PDFの位置（左上 95,170 / 幅1005×高595）
 var SEATS=[
@@ -223,7 +224,7 @@ function viewSeat(){
    '<select id="team-filter" class="sel" aria-label="チームの席を探す">'+teamOpts('チームを選ぶと席が光ります')+'</select></div>';
   if(filter){var nm=key?SEATS.filter(function(x){return x[6]===key})[0][0]:'';
     h+='<div class="seat-ans'+(key?'':' none')+'">'+(key?'<b>'+esc(filter)+'</b> の席は<br><span>'+esc(nm)+'</span> の場所です'+(key==='SL'||key==='GL'?'':'<small>'+seatSide(SEATS.filter(function(x){return x[6]===key})[0])+'</small>'):'<b>'+esc(filter)+'</b> は、同じクラブのオフィシャルチームの席をご利用ください。<small>座席表に名前がないため、チームの方にご確認ください。</small>')+'</div>'}
-  if(!filter&&seatPick){var sn=SEATS.filter(function(x){return x[6]===seatPick})[0][0],who=[];Object.keys(LT).forEach(function(l){if(l==='TS')return;LT[l].forEach(function(n){if(seatOf(n)===seatPick)who.push(n)})});if(seatPick==='GL')who.push('ぷちとうぐん（幼児）');
+  if(!filter&&seatPick){var sn=SEATS.filter(function(x){return x[6]===seatPick})[0][0],who=[];Object.keys(LT).forEach(function(l){if(l==='TS')return;LT[l].forEach(function(n){if(seatOf(n)===seatPick)who.push(n)})});if(seatPick==='GL')YOJI.forEach(function(n){who.push(n+'（幼児）')});
     h+='<div class="seat-ans"><span>'+esc(sn)+'</span> の場所を使うチーム<div class="seat-who">'+who.map(function(n){return '<em>'+esc(n)+'</em>'}).join('')+'</div></div>'}
   h+='<div class="seatmap" role="img" aria-label="池田町総合体育館の座席表"><div class="sm-in">'+
    '<div class="sm-court" style="'+box(['',250,293,241,348])+'"><i style="'+'left:24.9%;top:16.7%;width:49.8%;height:66.7%'+'"></i><i class="mid" style="left:24.9%;top:50%;width:49.8%;height:0"></i><b>B</b></div>'+
@@ -249,17 +250,17 @@ function viewInfo(){
    '<dt>主催</dt><dd>岐阜県ドッジボール協会<br>滋賀県ドッジボール協会</dd><dt>協力</dt><dd>株式会社河合寿司</dd>'+
    '<dt>参加費</dt><dd>'+['OF','JR','LT','U15','PF','MM'].map(function(k){return CATNM[k]+'　'+FEE[k].toLocaleString('ja-JP')+'円'}).join('<br>')+'<small class="dd-n">D1G・幼児は無料です。</small></dd><dt>表彰</dt><dd>優勝県、各部門の上位チーム</dd>'+
    '<dt>事務局</dt><dd>岐阜県ドッジボール協会<br>〒501-0104 岐阜市寺田615-8</dd></dl></div>'+
-  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点。①勝点 ②平均内野人数（内野人数の合計÷試合数）の順で順位を決め、それでも同じときは同率優勝とします。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗のポイントで優勝県を決めます。勝ち1つ＝100pt、試合終了時の内野1人＝10ptで、両軍のポイントを合計します（引き分けは内野人数のポイントだけ）。','最後に<b>大将戦（東軍監督×西軍監督）</b>を2試合行います。大将戦の東西ポイントは2倍です。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（ぷちとうぐん）は昼休みに行います。'])+'</div>'+
+  '<div class="card"><h2>競技方法</h2>'+ul(['<b>西軍（滋賀県）×東軍（岐阜県）</b>の東西対抗戦。天下分け目の一球です。','日本ドッジボール協会公式ルールに準じて行います（ジュニアは10mコートも使用）。','各部門ともリーグ戦。勝ち2点・引き分け1点・負け0点。①勝点 ②平均内野人数（内野人数の合計÷試合数）の順で順位を決め、それでも同じときは同率優勝とします。','同じ県のチーム同士は、原則として対戦しません（チーム数の都合で一部あり）。','東西対抗のポイントで優勝県を決めます。勝ち1つ＝100pt、試合終了時の内野1人＝10ptで、両軍のポイントを合計します（引き分けは内野人数のポイントだけ）。','最後に<b>大将戦（東軍監督×西軍監督）</b>を2試合行います。大将戦の東西ポイントは2倍です。','D1G（小学生女子）は午前の最後にAコートで3セットを必ず行い、1セットごとに勝ち1つとして数えます（3セット取れば、その軍に3勝）。','幼児の部（ぷちとうぐん・6ネンズひよこ・JOUSEI KIDS）は昼休みに行います。'])+'</div>'+
   '<div class="card"><h2>部門とリーグ</h2><div class="dvt">'+CAT.map(function(c){var n=0,m=0;c[2].forEach(function(l){n+=LT[l].length;m+=PM.filter(function(x){return x.lg===l}).length});
     return '<div class="dvt-r"><span class="dv '+c[0]+'">'+c[1]+'</span><span>'+n+'チーム・'+m+'試合'+(c[2].length>1?'<small>'+c[2].map(function(l){return LG[l].nm+' '+LT[l].length+'チーム'}).join('／')+'</small>':'')+'</span><b class="fee">'+(FEE[c[0]]?FEE[c[0]].toLocaleString('ja-JP')+'円':'無料')+'</b></div>'}).join('')+
-   '<div class="dvt-r"><span class="dv YJ">幼児</span><span>ぷちとうぐん（東軍）<small>昼休みに実施（対戦表には含みません）</small></span><b class="fee">無料</b></div></div><p class="note sm">右の金額は1チームあたりの参加費です。</p></div>'+
+   '<div class="dvt-r"><span class="dv YJ">幼児</span><span>3チーム（東軍）<small>ぷちとうぐん・6ネンズひよこ・JOUSEI KIDS／昼休みに実施（対戦表には含みません）</small></span><b class="fee">無料</b></div></div><p class="note sm">右の金額は1チームあたりの参加費です。</p></div>'+
   '<div class="card"><h2>注意事項</h2>'+ul(['必ず責任者（成人）の引率のもとで行動してください。','競技中のけがは、主催者で応急処置までを行います。','会場でのボール練習はできません。','応援でのメガホン・ペットボトルの使用は禁止です。','ゴミは各自でお持ち帰りください。'])+'</div>'+
   '<div class="card"><h2>参加チーム（'+nT+'チーム＋幼児）</h2><select id="team-filter2" class="sel" aria-label="チームの試合を探す">'+teamOpts('チームを選ぶと試合が見られます')+'</select>'+
    '<p class="note sm" style="margin-top:6px">チーム名を押すと、そのチームの試合が下に出ます。</p>'+
    CAT.map(function(c){return '<h3 class="tb-h">'+c[1]+'</h3>'+c[2].map(function(l){var W=LT[l].filter(function(n){return PREF[n]==='S'}),E=LT[l].filter(function(n){return PREF[n]==='G'});
      function col(k,arr){return '<div class="tg-s '+k+'"><b class="tg-k">'+(k==='S'?'西軍 滋賀':'東軍 岐阜')+'<small>'+arr.length+'</small></b>'+arr.map(function(n){return '<button type="button" class="tg-t'+(filter===n?' hl':'')+'" data-team="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div>'}
      return (c[2].length>1?'<p class="tb-s">'+LG[l].nm+'</p>':'')+'<div class="tg">'+col('S',W)+col('G',E)+'</div>'}).join('')}).join('')+
-   '<h3 class="tb-h">幼児（昼休みに実施）</h3><div class="tg"><div class="tg-s S"><b class="tg-k">西軍 滋賀</b></div><div class="tg-s G"><b class="tg-k">東軍 岐阜<small>1</small></b><span class="tg-t">ぷちとうぐん</span></div></div>'+
+   '<h3 class="tb-h">幼児（昼休みに実施）</h3><div class="tg"><div class="tg-s S"><b class="tg-k">西軍 滋賀</b></div><div class="tg-s G"><b class="tg-k">東軍 岐阜<small>'+YOJI.length+'</small></b>'+YOJI.map(function(n){return '<span class="tg-t">'+n+'</span>'}).join('')+'</div></div>'+
    (filter?teamGames():'')+'</div>';
 }
 function teamGames(){var a=PM.filter(function(m){return m.a===filter||m.b===filter});if(!a.length)return '';
@@ -330,7 +331,7 @@ function viewMoney(){
   h+='<div class="card money"><h3>収入</h3><table class="bt"><tbody>'+
    '<tr class="cr"><th>参加費（大人）<small>ママ・パパ&ふれあい '+c.nA+'チーム</small></th><td class="calc">'+c.nA+' × '+bIn('feeA',b.feeA)+' 円</td><td class="r" id="bc-fA">'+yen(c.fA)+'</td></tr>'+
    '<tr class="cr"><th>参加費（中学生以下）<small>オフィシャル・U-15・ジュニア・リトル '+c.nJ+'チーム</small></th><td class="calc">'+c.nJ+' × '+bIn('feeJ',b.feeJ)+' 円</td><td class="r" id="bc-fJ">'+yen(c.fJ)+'</td></tr>'+
-   '<tr class="mute"><th>D1G・幼児<small>D1G '+LT.D1G.length+'チーム・幼児（ぷちとうぐん）</small></th><td class="calc">参加費なし</td><td class="r">0円</td></tr>'+
+   '<tr class="mute"><th>D1G・幼児<small>D1G '+LT.D1G.length+'チーム・幼児 '+YOJI.length+'チーム</small></th><td class="calc">参加費なし</td><td class="r">0円</td></tr>'+
    b.inc.map(function(x,i){return '<tr><th colspan="2">'+bIn('inc.'+i+'.nm',x.nm,'その他の収入（例：協賛金）',true)+'</th><td class="r">'+bIn('inc.'+i+'.v',x.v)+'</td></tr>'}).join('')+
    '<tr class="tot"><th>収入 合計</th><td></td><td class="r" id="bt-inc">'+yen(c.inc)+'</td></tr></tbody></table></div>';
   h+='<div class="card money"><h3>支出</h3><table class="bt"><tbody>'+
