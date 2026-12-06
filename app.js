@@ -52,6 +52,8 @@ function chip(n){var p=PREF[n];return p?'<i class="sd '+p+'" title="'+SIDE[p].nm
 // 東西ポイント：勝ち1つ＝100pt、内野人数1人＝10pt（東西対抗の試合だけ）
 var PT_WIN=100,PT_INN=10;
 function fmt(n){return Number(n).toLocaleString('ja-JP')}
+/* 本部決定：ママの部（M2）同点のため ガンバベアーズママ を優勝とする */
+var HQ_ADJ={'M2|ガンバベアーズママ':1};
 function compute(){
   var st={},h2h={},cnt={},fin={},war={G:{w:0,d:0,inn:0},S:{w:0,d:0,inn:0},n:0,done:0,total:0,cat:{}};
   CAT.forEach(function(c){war.cat[c[0]]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});war.lg={};Object.keys(LT).forEach(function(l){war.lg[l]={G:0,S:0,d:0,n:0,total:0,Gp:0,Sp:0}});
@@ -68,12 +70,14 @@ function compute(){
   function hh(x,y){var r=h2h[x.l+'|'+x.n+'|'+y.n];return r&&r[0]!==r[1]?(r[0]>r[1]?-1:1):0}
   // 順位：①勝点 ②平均内野人数（内野人数の合計÷試合数）。それでも同じなら同率
   function avg(r){return r.p?r.inn/r.p:0}
+  // 同点のとき本部判断で上にする（管理画面の調整＋本部決定）
+  function aj(r){return (+state.adj[r.l+'|'+r.n]||0)+(+HQ_ADJ[r.l+'|'+r.n]||0)}
   function cmp(x,y){return (y.pts-x.pts)||(Math.round(avg(y)*1000)-Math.round(avg(x)*1000))}
   var lg={},done={};
   Object.keys(LT).forEach(function(l){
     var arr=LT[l].map(function(n){return st[l+'|'+n]});
-    arr.sort(function(x,y){return cmp(x,y)||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
-    arr.forEach(function(r,i){r.avg=avg(r);r.rank=i>0&&!cmp(arr[i-1],r)?arr[i-1].rank:i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)})});
+    arr.sort(function(x,y){return cmp(x,y)||(aj(y)-aj(x))||(LT[l].indexOf(x.n)-LT[l].indexOf(y.n))});
+    arr.forEach(function(r,i){r.avg=avg(r);r.rank=i>0&&!cmp(arr[i-1],r)&&aj(arr[i-1])===aj(r)?arr[i-1].rank:i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)&&aj(o)===aj(r)})});
     done[l]=cnt[l]>0&&fin[l]===cnt[l];lg[l]=arr});
   var played=0;PM.forEach(function(m){if(res(m))played++});
   return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin};
