@@ -123,11 +123,13 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:6px;text-
 .cw-r small{color:var(--sub);text-align:right;font-size:11px}
 .cw+.note{margin-top:10px}
 .ld{display:grid;gap:0}
-.ld-r{display:grid;grid-template-columns:118px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ld-r{display:grid;grid-template-columns:6.9em 1fr;column-gap:8px;row-gap:1px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ld-r:last-child{border-bottom:0}
 .ld-l{font-size:12.5px;color:var(--sub)}
 .ld-t{font-weight:700;min-width:0}
-.ld-r small{color:var(--sub)}
+.ld-r small{color:var(--sub);grid-column:2;font-size:12px;line-height:1.3}
+.ld-r .ld-l{grid-row:span 2;font-size:12px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.ld-t{line-height:1.35}
 .ld-r em{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#fff;border-radius:4px;padding:1px 6px}
 .ld-r.fix .ld-t{color:var(--acc)}
 dl.info{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;margin:0;font-size:14px}
