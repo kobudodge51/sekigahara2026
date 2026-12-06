@@ -123,6 +123,8 @@ function hideCard(){return '<div class="card pubcard'+(state.hide?' on':'')+'"><
   (state.hide?'<button type="button" class="btn primary big" data-hide="0">🎉 東西ポイントを公開する</button>':'<button type="button" class="btn big" data-hide="1">🔒 東西ポイントを隠す</button>')+'</div>'}
 function champBox(label,name,pref,sub){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
   return '<div class="rc rc-row"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>'+label+'</small></div><div class="rc-r"><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>（'+esc(pref)+'）</em>':'')+(sub?'<span class="rc-sub">'+sub+'</span>':'')+'</div></div>'}
+function champMulti(tops){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
+  return '<div class="rc rc-row rc-multi"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>同率<br>優勝</small></div><div class="rc-m">'+tops.map(function(x){return '<div class="rc-mi"><b>'+esc(x.n)+'</b><em>（'+esc(SIDE[PREF[x.n]].pf)+'県）</em><span class="rc-sub">'+stat(x)+'</span></div>'}).join('')+'</div></div>'}
 function catWar(C){
   if(hidden())return '<div class="card"><h2>部門別の東西戦績</h2><p class="note" style="font-size:14px;text-align:center;padding:12px 0">🔒 閉会式まで非公開です</p></div>';
   return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
@@ -130,11 +132,12 @@ function catWar(C){
    '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
 /* 部門の優勝：部門内の全リーグを合わせて ①勝点 ②平均内野人数（同じなら同率／本部判断） */
-var HQ_CHAMP={MM:'ガンバベアーズママ'};
+/* 本部決定：ママ＝ガンバベアーズママ、ジュニア＝ガンバベアーズjr と 滋賀Jr.キッズ の同率優勝 */
+var HQ_CHAMP={MM:['ガンバベアーズママ'],JR:['ガンバベアーズjr','滋賀Jr.キッズ']};
 function divTop(C,c){var all=[];c[2].forEach(function(l){all=all.concat(C.lg[l])});all=all.filter(function(r){return r.p>0});
   all.sort(function(x,y){return C.cmp(x,y)||(C.aj(y)-C.aj(x))});var top=all[0]||null,done=c[2].every(function(l){return C.done[l]});
   var raw=top?all.filter(function(r){return !C.cmp(r,top)}):[];var tops=top?all.filter(function(r){return !C.cmp(r,top)&&C.aj(r)===C.aj(top)}):[];
-  if(done&&HQ_CHAMP[c[0]]){var h=all.filter(function(r){return r.n===HQ_CHAMP[c[0]]})[0];if(h){top=h;tops=[h]}}
+  if(done&&HQ_CHAMP[c[0]]){var h=HQ_CHAMP[c[0]].map(function(n){return all.filter(function(r){return r.n===n})[0]}).filter(Boolean);if(h.length){top=h[0];tops=h}}
   return {top:top,tops:tops,raw:raw,done:done,hq:!!HQ_CHAMP[c[0]]}}
 function stat(r){return '勝点 '+r.pts+'・平均内野 '+(r.p?(r.inn/r.p).toFixed(2):'0.00')}
 function tieCard(C){var rows=CAT.map(function(c){var D=divTop(C,c);if(D.raw.length<2||D.hq)return '';
@@ -143,7 +146,7 @@ function tieCard(C){var rows=CAT.map(function(c){var D=divTop(C,c);if(D.raw.leng
   return '<div class="card tiecard"><h2>同点の部門の優勝決定</h2>'+(rows||'<p class="note">いま同点（勝点・平均内野人数が同じ）で並んでいる部門はありません。同点が出たら、ここで本部が決めた優勝チームを選べます。</p>')+'</div>'}
 function leaders(C){
   return '<div class="card"><h2>各部門の首位・優勝</h2><div class="ld">'+CAT.map(function(c){var D=divTop(C,c),r=D.top,on=!!r;
-    if(D.done&&on){var tops=D.tops;return '<div class="ld-c"><span class="ld-l">'+c[1]+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県',stat(x))}).join('')+'</div>'}
+    if(D.done&&on){var tops=D.tops;return '<div class="ld-c"><span class="ld-l">'+c[1]+(tops.length>1?'（同率優勝）':'')+'</span>'+(tops.length>1?champMulti(tops):champBox('優勝',tops[0].n,SIDE[PREF[tops[0].n]].pf+'県',stat(tops[0])))+'</div>'}
     return '<div class="ld-r"><span class="ld-l">'+c[1]+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(on?'<small>'+stat(r)+'</small>':'')+'</div>'}).join('')+'</div></div>';
 }
 function recent(){

@@ -582,3 +582,14 @@ table.st td:not(.name){padding:6px 1px;font-size:12.5px}
 .tiecard .tc-r:first-of-type{border-top:0}
 .tiecard .tc-b{display:flex;flex-wrap:wrap;gap:6px}
 .tiecard .btn{font-size:13px;padding:8px 12px;width:auto;margin:0}
+
+/* 同率優勝：1本のバーに複数チーム */
+.rc.rc-multi{padding:5px 14px}
+.rc-multi .rc-l small{font-size:15px;line-height:1.15;text-align:center}
+.rc-multi .rc-crown{font-size:20px}
+.rc-m{position:relative;z-index:2;display:grid;min-width:0}
+.rc-mi{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;padding:1px 0;min-width:0;line-height:1.15}
+.rc-mi+.rc-mi{border-top:1px dashed rgba(120,80,0,.3)}
+.rc-mi b{font-family:var(--mincho);font-weight:800;font-size:clamp(14px,4vw,18px);line-height:1.15;color:#3A2200;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.rc-mi em{font-style:normal;font-size:11.5px;font-weight:700;color:#7A4E00;white-space:nowrap}
+.rc-mi .rc-sub{flex-basis:100%;margin-top:0;font-size:10.5px;line-height:1.2;color:#5A3A00}
