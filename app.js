@@ -132,8 +132,8 @@ function catWar(C){
    '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
 /* 部門の優勝：部門内の全リーグを合わせて ①勝点 ②平均内野人数（同じなら同率／本部判断） */
-/* 本部決定：ママ＝ガンバベアーズママ、ジュニア＝ガンバベアーズjr と 滋賀Jr.キッズ の同率優勝 */
-var HQ_CHAMP={MM:['ガンバベアーズママ'],JR:['ガンバベアーズjr','滋賀Jr.キッズ']};
+/* 本部決定：ママ＝ガンバベアーズママ、ジュニア＝SOUL MAX池田Jr と 滋賀Jr.キッズ の同率優勝 */
+var HQ_CHAMP={MM:['ガンバベアーズママ'],JR:['SOUL MAX池田Jr','滋賀Jr.キッズ']};
 function divTop(C,c){var all=[];c[2].forEach(function(l){all=all.concat(C.lg[l])});all=all.filter(function(r){return r.p>0});
   all.sort(function(x,y){return C.cmp(x,y)||(C.aj(y)-C.aj(x))});var top=all[0]||null,done=c[2].every(function(l){return C.done[l]});
   var raw=top?all.filter(function(r){return !C.cmp(r,top)}):[];var tops=top?all.filter(function(r){return !C.cmp(r,top)&&C.aj(r)===C.aj(top)}):[];
