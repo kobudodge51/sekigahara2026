@@ -157,8 +157,8 @@ function recent(){
 function ptHow(){return '<div class="card how"><h2>ポイントの計算方法</h2><div class="how-f"><span><b>勝ち1つ</b>＝100pt</span><i>＋</i><span><b>内野1人</b>＝10pt</span></div>'+
   '<ul class="rules"><li>岐阜と滋賀が対戦する試合（東西対抗）だけを数えます。岐阜同士・滋賀同士の試合は入りません。</li><li>勝った軍に100pt。さらに、試合終了時の内野人数1人につき10ptが、<b>勝ち負けに関係なく両軍に</b>入ります。</li><li>引き分けは勝ちの100ptはなく、内野人数のポイントだけが入ります。</li><li>D1Gは3セットそれぞれを1試合として数えます。</li><li><b>最後の大将戦（東軍監督×西軍監督・2試合）はポイント2倍</b>（勝ち200pt＋内野1人20pt）。</li><li>全試合のポイントの合計が多い軍が優勝です。</li></ul>'+
   '<div class="how-ex"><b>例</b>　西軍のチームが内野5人で勝ち、東軍のチームが内野2人で負けたとき<br>西軍：100＋5×10＝<b>150pt</b>　／　東軍：2×10＝<b>20pt</b></div></div>'}
-function viewTop(C){return (isAdmin()?hideCard():'')+hero(C)+ptHow()+catWar(C)+recent()+leaders(C)+
-  '<div class="card"><dl class="info"><dt>日時</dt><dd>令和8年12月6日（日）9:00〜</dd><dt>会場</dt><dd>池田町総合体育館（2面）</dd><dt>主催</dt><dd>岐阜県ドッジボール協会・滋賀県ドッジボール協会</dd></dl><button type="button" class="btn share-big" data-share>'+ICON.share+' このページをシェアする</button></div>'}
+function viewTop(C){return (isAdmin()?hideCard():'')+hero(C)+ptHow()+catWar(C)+leaders(C)+
+  '<div class="card"><dl class="info"><dt>日時</dt><dd>令和8年12月6日（日）9:00〜</dd><dt>会場</dt><dd>池田町総合体育館（2面）</dd><dt>主催</dt><dd>岐阜県ドッジボール協会・滋賀県ドッジボール協会</dd></dl><button type="button" class="btn share-big" data-share>'+ICON.share+' このページをシェアする</button></div>'+recent()}
 
 /* ---------- 試合進行 ---------- */
 function rowHTML(name,s,w){return '<div class="row'+(w?' w':'')+(filter&&name===filter?' hl':'')+'"><span class="tn">'+chip(name)+esc(name)+'</span><span class="sc">'+(s==null?'–':s)+'</span></div>'}
