@@ -121,8 +121,8 @@ function secretWar(w){return '<div class="war secret"><div class="war-side S"><s
   '<div class="war-bar z"></div><p class="war-n">東西対抗 '+w.done+' / '+w.total+' 試合終了</p></div><p class="hero-lead">勝負の行方は… 閉会式で発表！</p>'}
 function hideCard(){return '<div class="card pubcard'+(state.hide?' on':'')+'"><h2>'+(state.hide?'🔒 東西ポイントを隠しています':'👀 東西ポイントは公開中')+'</h2><p class="note">'+(state.hide?'一般の画面では、東軍・西軍のポイントと部門別の東西戦績が「？？？」になっています（試合ごとの結果と順位は見えます）。管理者の画面には本当の数字が出ています。':'後半、勝負の行方を閉会式まで伏せたいときに押してください。一般の画面で、東軍・西軍のポイントと部門別の東西戦績が隠れます。')+'</p>'+
   (state.hide?'<button type="button" class="btn primary big" data-hide="0">🎉 東西ポイントを公開する</button>':'<button type="button" class="btn big" data-hide="1">🔒 東西ポイントを隠す</button>')+'</div>'}
-function champBox(label,name,pref){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
-  return '<div class="rc rc-row"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>'+label+'</small></div><div class="rc-r"><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>（'+esc(pref)+'）</em>':'')+'</div></div>'}
+function champBox(label,name,pref,sub){var sp='';for(var i=0;i<10;i++)sp+='<i style="left:'+(5+i*9.5)+'%;top:'+(i%2?18:70)+'%;animation-delay:-'+(i*.31).toFixed(2)+'s"></i>';
+  return '<div class="rc rc-row"><div class="rc-sp">'+sp+'</div><div class="rc-l"><span class="rc-crown">👑</span><small>'+label+'</small></div><div class="rc-r"><b>'+(name?esc(name):'未確定')+'</b>'+(pref?'<em>（'+esc(pref)+'）</em>':'')+(sub?'<span class="rc-sub">'+sub+'</span>':'')+'</div></div>'}
 function catWar(C){
   if(hidden())return '<div class="card"><h2>部門別の東西戦績</h2><p class="note" style="font-size:14px;text-align:center;padding:12px 0">🔒 閉会式まで非公開です</p></div>';
   return '<div class="card"><h2>部門別の東西戦績</h2><div class="cw-h"><span></span><b class="S">西</b><span></span><b class="G">東</b><span></span></div><div class="cw">'+CAT.map(function(c){var x=C.war.cat[c[0]],t=x.Gp+x.Sp,ps=t?x.Sp/t*100:50;
@@ -133,13 +133,18 @@ function catWar(C){
 var HQ_CHAMP={MM:'ガンバベアーズママ'};
 function divTop(C,c){var all=[];c[2].forEach(function(l){all=all.concat(C.lg[l])});all=all.filter(function(r){return r.p>0});
   all.sort(function(x,y){return C.cmp(x,y)||(C.aj(y)-C.aj(x))});var top=all[0]||null,done=c[2].every(function(l){return C.done[l]});
-  var tops=top?all.filter(function(r){return !C.cmp(r,top)&&C.aj(r)===C.aj(top)}):[];
+  var raw=top?all.filter(function(r){return !C.cmp(r,top)}):[];var tops=top?all.filter(function(r){return !C.cmp(r,top)&&C.aj(r)===C.aj(top)}):[];
   if(done&&HQ_CHAMP[c[0]]){var h=all.filter(function(r){return r.n===HQ_CHAMP[c[0]]})[0];if(h){top=h;tops=[h]}}
-  return {top:top,tops:tops,done:done}}
+  return {top:top,tops:tops,raw:raw,done:done,hq:!!HQ_CHAMP[c[0]]}}
+function stat(r){return '勝点 '+r.pts+'・平均内野 '+(r.p?(r.inn/r.p).toFixed(2):'0.00')}
+function tieCard(C){var rows=CAT.map(function(c){var D=divTop(C,c);if(D.raw.length<2||D.hq)return '';
+    var cur=D.tops.length===1?D.tops[0].n:'';
+    return '<div class="tc-r"><b>'+c[1]+'</b><span class="note">'+(D.done?'全試合終了':'途中')+'・'+D.raw.length+'チームが同点（'+stat(D.raw[0])+'）</span><div class="tc-b">'+D.raw.map(function(r){var k=r.l+'|'+r.n;return '<button type="button" class="btn'+(cur===r.n?' primary':'')+'" data-champ="'+esc(c[0])+'" data-k="'+esc(k)+'">'+(cur===r.n?'✔ ':'')+esc(r.n)+' を優勝に</button>'}).join('')+'<button type="button" class="btn" data-champ="'+esc(c[0])+'" data-k="">同率優勝のまま</button></div></div>'}).join('');
+  return '<div class="card tiecard"><h2>同点の部門の優勝決定</h2>'+(rows||'<p class="note">いま同点（勝点・平均内野人数が同じ）で並んでいる部門はありません。同点が出たら、ここで本部が決めた優勝チームを選べます。</p>')+'</div>'}
 function leaders(C){
   return '<div class="card"><h2>各部門の首位・優勝</h2><div class="ld">'+CAT.map(function(c){var D=divTop(C,c),r=D.top,on=!!r;
-    if(D.done&&on){var tops=D.tops;return '<div class="ld-c"><span class="ld-l">'+c[1]+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県')}).join('')+'</div>'}
-    return '<div class="ld-r"><span class="ld-l">'+c[1]+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')+'</div></div>';
+    if(D.done&&on){var tops=D.tops;return '<div class="ld-c"><span class="ld-l">'+c[1]+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県',stat(x))}).join('')+'</div>'}
+    return '<div class="ld-r"><span class="ld-l">'+c[1]+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(on?'<small>'+stat(r)+'</small>':'')+'</div>'}).join('')+'</div></div>';
 }
 function recent(){
   var a=PM.filter(function(m){return res(m)}).sort(function(x,y){var tx=res(x).t||'',ty=res(y).t||'';return tx<ty?1:tx>ty?-1:0}).slice(0,6);
@@ -189,8 +194,8 @@ function adjBtn(l,n){var k=l+'|'+n,a=+state.adj[k]||0;return '<span class="adj">
 var NUMS='①②③④⑤⑥⑦⑧';
 function leagueCard(C,l){
   var arr=C.lg[l],ts=LT[l];
-  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3>'+(C.war.lg[l].total?ptBox(C.war.lg[l],LG[l].nm+' の東西ポイント'):'<p class="note sm" style="margin:0 0 8px">同県同士の対戦のみのため、東西ポイントはありません。</p>')+'<div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野<br>合計</th><th>平均<br>内野</th></tr></thead><tbody>'+
-   arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同率</span>':'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+(r.p?r.avg.toFixed(2):'–')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  var h='<div class="card"><h3>'+LG[l].nm+'<span class="cnt">'+ts.length+'チーム・'+C.fin[l]+'/'+C.cnt[l]+'試合</span>'+(C.done[l]?'<span class="done">確定</span>':'')+'</h3>'+(C.war.lg[l].total?ptBox(C.war.lg[l],LG[l].nm+' の東西ポイント'):'<p class="note sm" style="margin:0 0 8px">同県同士の対戦のみのため、東西ポイントはありません。</p>')+'<div class="tbl-wrap"><table class="st"><thead><tr><th>順位</th><th class="name">チーム</th><th>試</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野<br>合計</th><th>相手<br>内野</th><th>平均<br>内野</th></tr></thead><tbody>'+
+   arr.map(function(r){var on=r.p>0;return '<tr class="'+(C.done[l]&&r.rank===1?'top':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name">'+chip(r.n)+esc(r.n)+(r.tied?'<span class="tie">同率</span>':'')+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l2+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td><td>'+(r.p?r.avg.toFixed(2):'–')+'</td></tr>'}).join('')+'</tbody></table></div>';
   if(l==='D1G')return h+'<div class="mlist" style="margin-top:12px">'+PM.filter(function(m){return m.lg==='D1G'}).map(function(m){return matchHTML(m,false,true)}).join('')+'</div><p class="note sm">D1Gは3セットを必ず行い、1セットごとに勝ち1つ（勝点2）として数えます。東西戦績にも1セット＝1勝で入ります。</p></div>';
   h+='<div class="tbl-wrap"><table class="mx"><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+NUMS[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
    ts.map(function(a,i){return '<tr><td class="name"><span class="nn">'+NUMS[i]+'</span>'+esc(a)+'</td>'+ts.map(function(b,j){if(i===j)return '<td class="diag"></td>';
@@ -396,7 +401,7 @@ function render(){
   var C;try{C=compute()}catch(e){console.error(e);return}
   if(tab==='entry'&&!isAdmin())tab='login';
   var th=document.documentElement.getAttribute('data-theme');
-  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='seat'?viewSeat():tab==='info'?viewInfo():tab==='entry'?hideCard()+viewEntry(C):tab==='money'&&isAdmin()?viewMoney():tab==='login'?viewLogin():viewTop(C);
+  var body=tab==='sched'?viewSched(C):tab==='league'?viewLeague(C):tab==='seat'?viewSeat():tab==='info'?viewInfo():tab==='entry'?hideCard()+tieCard(C)+viewEntry(C):tab==='money'&&isAdmin()?viewMoney():tab==='login'?viewLogin():viewTop(C);
   var tabs=[['top','合戦',ICON.flag],['sched','試合',ICON.sched],['league','順位',ICON.league],['seat','座席',ICON.seat],['info','要項',ICON.info]];
   if(isAdmin()){tabs.push(['entry','入力',ICON.entry]);tabs.push(['money','収支',ICON.money])}
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null,sel0=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
@@ -446,6 +451,9 @@ document.addEventListener('click',function(e){
   t=e.target.closest('[data-vw]');if(t){var vk=t.getAttribute('data-vw');drafts[vk]=drafts[vk]||{};drafts[vk].w=t.getAttribute('data-v');render();return}
   t=e.target.closest('[data-save]');if(t){saveRow(t.getAttribute('data-save'),true);return}
   t=e.target.closest('[data-del]');if(t){var dk=t.getAttribute('data-del'),dm=EK[dk];if(!window.confirm((dm.set?dm.parent.key+' 第'+dm.set+'セット':dk)+' '+dm.a+' × '+dm.b+' の結果を消しますか？'))return;once(rpc(P+'_delete_result',{p_key:dk}).then(function(r){if(r.error)throw r.error;delete state.scores[dk];delete drafts[dk];render();toast('結果を消しました')}).catch(werr));return}
+  t=e.target.closest('[data-champ]');if(t){var cc=t.getAttribute('data-champ'),ck=t.getAttribute('data-k'),cat=CAT.filter(function(x){return x[0]===cc})[0],adj2={};for(var q2 in state.adj)adj2[q2]=state.adj[q2];
+    Object.keys(adj2).forEach(function(k){if(cat[2].indexOf(k.split('|')[0])>=0)delete adj2[k]});if(ck)adj2[ck]=1;
+    once(rpc(P+'_save_adj',{p_adj:adj2}).then(function(r){if(r.error)throw r.error;state.adj=adj2;render();toast(ck?cat[1]+'の優勝を「'+ck.split('|')[1]+'」にしました':cat[1]+'は同率優勝にしました')}).catch(werr));return}
   t=e.target.closest('[data-adj]');if(t){var code=t.getAttribute('data-adj'),adj={};for(var q in state.adj)adj[q]=state.adj[q];var dd=+t.getAttribute('data-d');if(dd)adj[code]=(+adj[code]||0)+dd;else delete adj[code];
     once(rpc(P+'_save_adj',{p_adj:adj}).then(function(r){if(r.error)throw r.error;state.adj=adj;render();toast('順位を調整しました')}).catch(werr));return}
 });
