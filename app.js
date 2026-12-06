@@ -80,7 +80,7 @@ function compute(){
     arr.forEach(function(r,i){r.avg=avg(r);r.rank=i>0&&!cmp(arr[i-1],r)&&aj(arr[i-1])===aj(r)?arr[i-1].rank:i+1;r.tied=r.p>0&&arr.some(function(o){return o!==r&&!cmp(o,r)&&aj(o)===aj(r)})});
     done[l]=cnt[l]>0&&fin[l]===cnt[l];lg[l]=arr});
   var played=0;PM.forEach(function(m){if(res(m))played++});
-  return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin};
+  return {lg:lg,done:done,h2h:h2h,war:war,played:played,cnt:cnt,fin:fin,cmp:cmp,aj:aj};
 }
 
 /* ---------- 部品 ---------- */
@@ -129,10 +129,17 @@ function catWar(C){
     return '<div class="cw-r"><span class="cw-n">'+c[1]+'</span><b class="S">'+fmt(x.Sp)+'<small>'+x.S+'勝</small></b><div class="cw-bar'+(t?'':' z')+'"><span class="s" style="width:'+ps.toFixed(1)+'%"></span><span class="g" style="width:'+(100-ps).toFixed(1)+'%"></span></div><b class="G">'+fmt(x.Gp)+'<small>'+x.G+'勝</small></b><small>'+x.n+'/'+x.total+'</small></div>'}).join('')+'</div>'+
    '<p class="note">数字はポイント（勝ち1つ＝100pt、内野1人＝10pt）。岐阜同士・滋賀同士の試合は東西戦績に入りません。</p></div>';
 }
+/* 部門の優勝：部門内の全リーグを合わせて ①勝点 ②平均内野人数（同じなら同率／本部判断） */
+var HQ_CHAMP={MM:'ガンバベアーズママ'};
+function divTop(C,c){var all=[];c[2].forEach(function(l){all=all.concat(C.lg[l])});all=all.filter(function(r){return r.p>0});
+  all.sort(function(x,y){return C.cmp(x,y)||(C.aj(y)-C.aj(x))});var top=all[0]||null,done=c[2].every(function(l){return C.done[l]});
+  var tops=top?all.filter(function(r){return !C.cmp(r,top)&&C.aj(r)===C.aj(top)}):[];
+  if(done&&HQ_CHAMP[c[0]]){var h=all.filter(function(r){return r.n===HQ_CHAMP[c[0]]})[0];if(h){top=h;tops=[h]}}
+  return {top:top,tops:tops,done:done}}
 function leaders(C){
-  return '<div class="card"><h2>各リーグの首位・優勝</h2><div class="ld">'+CAT.map(function(c){return c[2].map(function(l){var r=C.lg[l][0],on=r&&r.p>0;
-    if(C.done[l]){var tops=C.lg[l].filter(function(x){return x.rank===1});return '<div class="ld-c"><span class="ld-l">'+LG[l].nm+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県')}).join('')+'</div>'}
-    return '<div class="ld-r'+(C.done[l]?' fix':'')+'"><span class="ld-l">'+LG[l].nm+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(C.done[l]?'<em>優勝</em>':on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')}).join('')+'</div></div>';
+  return '<div class="card"><h2>各部門の首位・優勝</h2><div class="ld">'+CAT.map(function(c){var D=divTop(C,c),r=D.top,on=!!r;
+    if(D.done&&on){var tops=D.tops;return '<div class="ld-c"><span class="ld-l">'+c[1]+(tops.length>1?'（同率優勝）':'')+'</span>'+tops.map(function(x){return champBox(tops.length>1?'同率優勝':'優勝',x.n,SIDE[PREF[x.n]].pf+'県')}).join('')+'</div>'}
+    return '<div class="ld-r"><span class="ld-l">'+c[1]+'</span><span class="ld-t">'+(on?chip(r.n)+esc(r.n):'<span class="ph">試合前</span>')+'</span>'+(on?'<small>'+r.pts+'点</small>':'')+'</div>'}).join('')+'</div></div>';
 }
 function recent(){
   var a=PM.filter(function(m){return res(m)}).sort(function(x,y){var tx=res(x).t||'',ty=res(y).t||'';return tx<ty?1:tx>ty?-1:0}).slice(0,6);
